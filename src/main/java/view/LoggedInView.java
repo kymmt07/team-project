@@ -9,29 +9,30 @@ import interface_adapter.plant_flower.PlantController;
 
 import javax.swing.*;
 import java.awt.*;
-
+import java.util.Objects;
 
 
 public class LoggedInView extends JPanel implements LoggedInViewModelListener {
 
     private final ImageIcon redFlower =
-            new ImageIcon(getClass().getResource(
-                            "/display_images/small_red_flower.png"));
+            new ImageIcon(Objects.requireNonNull(getClass().getResource(
+                    "/display_images/small_red_flower.png")));
 
     private final ImageIcon blueFlower =
-            new ImageIcon(getClass().getResource(
-                            "/display_images/small_blue_flower.png"));
+            new ImageIcon(Objects.requireNonNull(getClass().getResource(
+                    "/display_images/small_blue_flower.png")));
 
     private final ImageIcon yellowFlower =
-            new ImageIcon(getClass().getResource(
-                            "/display_images/small_yellow_flower.png"));
+            new ImageIcon(Objects.requireNonNull(getClass().getResource(
+                    "/display_images/small_yellow_flower.png")));
 
     private final ImageIcon purpleFlower =
-            new ImageIcon(getClass().getResource(
-                            "/display_images/small_purple_flower.png"));
+            new ImageIcon(Objects.requireNonNull(getClass().getResource(
+                    "/display_images/small_purple_flower.png")));
 
     private final ImageIcon emptyPlot =
-            new ImageIcon(getClass().getResource("/display_images/empty_plot.png"));
+            new ImageIcon(Objects.requireNonNull(getClass().getResource(
+                    "/display_images/empty_plot.png")));
 
     private static final int GRID_SIZE = 3;
     private static final int SQUARE_SIZE = 80;
@@ -145,34 +146,7 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
                 final int plotID = getPlotID(row, col);
                 final String plotState = state.getPlotState(plotID);
 
-                if ("EMPTY".equals(plotState)) {
-                    squares[row][col].setText("");
-                    squares[row][col].setIcon(emptyPlot);
-                }
-                else if ("SMALL".equals(plotState)) {
-                    int variant = state.getFlowerVariant(plotID);
-                    squares[row][col].setText("");
-                    switch (variant) {
-                        case 0:
-                            squares[row][col].setIcon(redFlower);
-                            break;
-                        case 1:
-                            squares[row][col].setIcon(blueFlower);
-                            break;
-                        case 2:
-                            squares[row][col].setIcon(yellowFlower);
-                            break;
-                        case 3:
-                            squares[row][col].setIcon(purpleFlower);
-                            break;
-                    }
-                }
-
-                // TODO: Replace text label with flower icons for BIG flowers (Angela).
-                else if ("BIG".equals(plotState)) {
-                    squares[row][col].setIcon(null);
-                    squares[row][col].setText(plotState);
-                }
+                updatePlotDisplay(row, col, plotID, state);
             }
         }
 
@@ -181,6 +155,51 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
             state.setPlotError(null);
 
             JOptionPane.showMessageDialog(this, errorMessage);
+        }
+    }
+
+    private void updatePlotDisplay(
+            int row,
+            int col,
+            int plotID,
+            LoggedInState state) {
+
+        final String plotState =
+                state.getPlotState(plotID);
+
+        if ("EMPTY".equals(plotState)) {
+            squares[row][col].setText("");
+            squares[row][col].setIcon(emptyPlot);
+        }
+
+        else if ("SMALL".equals(plotState)) {
+
+            final int variant =
+                    state.getFlowerVariant(plotID);
+
+            squares[row][col].setText("");
+
+            switch (variant) {
+                case 0:
+                    squares[row][col].setIcon(redFlower);
+                    break;
+                case 1:
+                    squares[row][col].setIcon(blueFlower);
+                    break;
+                case 2:
+                    squares[row][col].setIcon(yellowFlower);
+                    break;
+                case 3:
+                    squares[row][col].setIcon(purpleFlower);
+                    break;
+                default:
+                    squares[row][col].setIcon(redFlower);
+            }
+        }
+
+        else if ("BIG".equals(plotState)) {
+            squares[row][col].setIcon(null);
+            squares[row][col].setText(plotState);
         }
     }
 

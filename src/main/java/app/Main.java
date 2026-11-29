@@ -11,6 +11,7 @@ public class Main {
                 .initializePlots()
                 .addSignupUseCase()
                 .addLoginUseCase()
+                .addPlantUseCase()
                 .addGrowUseCase()
                 .build();
 

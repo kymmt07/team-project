@@ -13,26 +13,18 @@ import java.util.Objects;
 
 
 public class LoggedInView extends JPanel implements LoggedInViewModelListener {
-
+    // used loadScaledIcon helper method bc setting the variable to a new ImageIcon resulted in image being too small
     private final ImageIcon redFlower =
-            new ImageIcon(Objects.requireNonNull(getClass().getResource(
-                    "/display_images/small_red_flower.png")));
+            loadScaledIcon("/display_images/small_red_flower.png");
 
     private final ImageIcon blueFlower =
-            new ImageIcon(Objects.requireNonNull(getClass().getResource(
-                    "/display_images/small_blue_flower.png")));
+            loadScaledIcon("/display_images/small_blue_flower.png");
 
-    private final ImageIcon yellowFlower =
-            new ImageIcon(Objects.requireNonNull(getClass().getResource(
-                    "/display_images/small_yellow_flower.png")));
+    private final ImageIcon yellowFlower = loadScaledIcon("/display_images/small_yellow_flower.png");
 
-    private final ImageIcon purpleFlower =
-            new ImageIcon(Objects.requireNonNull(getClass().getResource(
-                    "/display_images/small_purple_flower.png")));
+    private final ImageIcon purpleFlower = loadScaledIcon("/display_images/small_purple_flower.png");
 
-    private final ImageIcon emptyPlot =
-            new ImageIcon(Objects.requireNonNull(getClass().getResource(
-                    "/display_images/empty_plot.png")));
+    private final ImageIcon emptyPlot = loadScaledIcon("/display_images/empty_plot.png");
 
     private static final int GRID_SIZE = 3;
     private static final int SQUARE_SIZE = 80;
@@ -205,4 +197,11 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
 
     // TODO: CODE PLANT COUNT
     // changeCountLabel.setText("Plants in Gallery: " + stat.getChangeCount());
+
+    private ImageIcon loadScaledIcon(String path) {
+        ImageIcon icon = new ImageIcon(Objects.requireNonNull(getClass().getResource(path)));
+        Image scaledImage = icon.getImage().getScaledInstance(SQUARE_SIZE, SQUARE_SIZE, Image.SCALE_SMOOTH);
+        return new ImageIcon(scaledImage);
+    }
+
 }

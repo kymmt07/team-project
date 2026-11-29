@@ -5,11 +5,27 @@ import interface_adapter.logged_in.LoggedInViewModel;
 import interface_adapter.logged_in.LoggedInViewModelListener;
 
 import interface_adapter.grow_flower.GrowController;
+import interface_adapter.plant_flower.PlantController;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Objects;
+
 
 public class LoggedInView extends JPanel implements LoggedInViewModelListener {
+    // used loadScaledIcon helper method bc setting the variable to a new ImageIcon resulted in image being too small
+    private final ImageIcon redFlower =
+            loadScaledIcon("/display_images/small_red_flower.png");
+
+    private final ImageIcon blueFlower =
+            loadScaledIcon("/display_images/small_blue_flower.png");
+
+    private final ImageIcon yellowFlower = loadScaledIcon("/display_images/small_yellow_flower.png");
+
+    private final ImageIcon purpleFlower = loadScaledIcon("/display_images/small_purple_flower.png");
+
+    private final ImageIcon emptyPlot = loadScaledIcon("/display_images/empty_plot.png");
+
     private static final int GRID_SIZE = 3;
     private static final int SQUARE_SIZE = 80;
 
@@ -19,6 +35,7 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
     private final JLabel numberPlants = new JLabel("Plants in Gallery: 0", SwingConstants.CENTER);
 
     private GrowController growController;
+    private PlantController plantController;
 
     public LoggedInView(LoggedInViewModel loggedInViewModel) {
         this.loggedInViewModel = loggedInViewModel;
@@ -30,6 +47,7 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
                 final int r = row;
                 final int c = col;
                 final JButton square = new JButton();
+                square.setIcon(emptyPlot);
                 square.setPreferredSize(new Dimension(SQUARE_SIZE, SQUARE_SIZE));
                 square.addActionListener(evt -> squareClicked(r,c));
                 squares[row][col] = square;
@@ -51,6 +69,8 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
         this.growController = growController;
     }
 
+    public void setPlantController(PlantController plantController) {this.plantController = plantController;}
+
     // Just for convenience and that plotID can be only int, setting the plotID from 1-9.
     private int getPlotID(int row, int col) {
         return row * GRID_SIZE + (col + 1);
@@ -66,7 +86,20 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
         final LoggedInState state = loggedInViewModel.getState();
         final String plotState = state.getPlotState(plotID);
 
-        // TODO: CODE PLANT ACTIONS
+        // Plant Actions
+        if ("EMPTY".equals(plotState)) {
+            final JPopupMenu menu = new JPopupMenu();
+            final JMenuItem plantFlowerOption = new JMenuItem("click to plant 🌷");
+
+            plantFlowerOption.addActionListener(evt -> plantController.execute(plotID));
+            menu.add(plantFlowerOption);
+
+            final JButton clickedSquare = squares[row][col];
+            final int x = (clickedSquare.getWidth() - menu.getPreferredSize().width) / 2;
+            final int y = (clickedSquare.getHeight() - menu.getPreferredSize().height) / 2;
+
+            menu.show(clickedSquare, x, y);
+        }
 
         // Grow Actions
         if ("SMALL".equals(plotState)) {
@@ -105,8 +138,7 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
                 final int plotID = getPlotID(row, col);
                 final String plotState = state.getPlotState(plotID);
 
-                // TODO: Replace text labels with flower icons for SMALL and BIG.
-                squares[row][col].setText(plotState);
+                updatePlotDisplay(row, col, plotID, state);
             }
         }
 
@@ -118,6 +150,58 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
         }
     }
 
+    private void updatePlotDisplay(
+            int row,
+            int col,
+            int plotID,
+            LoggedInState state) {
+
+        final String plotState =
+                state.getPlotState(plotID);
+
+        if ("EMPTY".equals(plotState)) {
+            squares[row][col].setText("");
+            squares[row][col].setIcon(emptyPlot);
+        }
+
+        else if ("SMALL".equals(plotState)) {
+
+            final int variant =
+                    state.getFlowerVariant(plotID);
+
+            squares[row][col].setText("");
+
+            switch (variant) {
+                case 0:
+                    squares[row][col].setIcon(redFlower);
+                    break;
+                case 1:
+                    squares[row][col].setIcon(blueFlower);
+                    break;
+                case 2:
+                    squares[row][col].setIcon(yellowFlower);
+                    break;
+                case 3:
+                    squares[row][col].setIcon(purpleFlower);
+                    break;
+                default:
+                    squares[row][col].setIcon(redFlower);
+            }
+        }
+
+        else if ("BIG".equals(plotState)) {
+            squares[row][col].setIcon(null);
+            squares[row][col].setText(plotState);
+        }
+    }
+
     // TODO: CODE PLANT COUNT
     // changeCountLabel.setText("Plants in Gallery: " + stat.getChangeCount());
+
+    private ImageIcon loadScaledIcon(String path) {
+        ImageIcon icon = new ImageIcon(Objects.requireNonNull(getClass().getResource(path)));
+        Image scaledImage = icon.getImage().getScaledInstance(SQUARE_SIZE, SQUARE_SIZE, Image.SCALE_SMOOTH);
+        return new ImageIcon(scaledImage);
+    }
+
 }

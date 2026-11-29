@@ -145,7 +145,7 @@ Use Case 5
 
 ## Entities
 
-### Plot
+### FlowerPlot
 - Instance variables:
   - status: String ("empty", "small", or "big"), starts as "empty"
 - Methods:
@@ -210,8 +210,13 @@ Use Case 5
 
 ## How to Run
 
-[Instructions for running the program.]
-
+1. input username and password and click Sign Up to create an account
+2. re-input the same information and press Login to enter the game
+3. all plots are empty to begin. Click on a plot and press the pop-up button to plant a new flower
+   (click elsewhere to cancel)
+4. once you have a small flower planted, you can click on it to grow it into a bigger flower via a similar process
+5. once you have a big flower, you can do the same to harvest it
+6. click on the gallery to view all the flowers you've harvested, as well as the leaderboard across players of the game.
 ---
 
 ## Notes

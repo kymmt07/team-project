@@ -11,6 +11,8 @@ import interface_adapter.logged_in.LoggedInViewModel;
 import interface_adapter.login.LoginController;
 import interface_adapter.login.LoginPresenter;
 import interface_adapter.login_signup.LoginSignupViewModel;
+import interface_adapter.plant_flower.PlantController;
+import interface_adapter.plant_flower.PlantPresenter;
 import interface_adapter.signup.SignupController;
 import interface_adapter.signup.SignupPresenter;
 import interface_adapter.grow_flower.GrowController;
@@ -19,6 +21,9 @@ import interface_adapter.grow_flower.GrowPresenter;
 import use_case.login.LoginInputBoundary;
 import use_case.login.LoginInteractor;
 import use_case.login.LoginOutputBoundary;
+import use_case.plant_flower.PlantFlowerInputBoundary;
+import use_case.plant_flower.PlantFlowerInteractor;
+import use_case.plant_flower.PlantFlowerOutputBoundary;
 import use_case.signup.SignupInputBoundary;
 import use_case.signup.SignupInteractor;
 import use_case.signup.SignupOutputBoundary;
@@ -89,6 +94,16 @@ public class AppBuilder {
         final LoginController loginController = new LoginController(loginInteractor);
         loginSignupView.setLoginController(loginController);
         return this;
+    }
+
+    public AppBuilder addPlantUseCase() {
+        final PlantFlowerOutputBoundary plantOutputBoundary =
+                new PlantPresenter(loggedInViewModel);
+        final PlantFlowerInputBoundary plantInteractor = new PlantFlowerInteractor(plotDataAccess, plantOutputBoundary);
+        final PlantController plantController = new PlantController(plantInteractor);
+        loggedInView.setPlantController(plantController);
+        return this;
+
     }
 
     public AppBuilder addGrowUseCase() {

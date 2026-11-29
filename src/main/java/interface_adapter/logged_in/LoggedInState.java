@@ -7,6 +7,7 @@ public class LoggedInState {
 
     private String username = "";
     private final Map<Integer, String> plotStates = new HashMap<>();
+    private final Map<Integer, Integer> flowerVariants = new HashMap<>();
     private String plotError;
 
     public String getUsername(){
@@ -32,4 +33,8 @@ public class LoggedInState {
     public void setPlotError(String plotError) {
         this.plotError = plotError;
     }
+
+    public int getFlowerVariant(int plotID) {return flowerVariants.getOrDefault(plotID, 0);}
+
+    public void setFlowerVariant(int plotID, int variant) {flowerVariants.put(plotID, variant);}
 }

@@ -21,6 +21,7 @@ import interface_adapter.grow_flower.GrowController;
 import interface_adapter.grow_flower.GrowPresenter;
 import interface_adapter.harvest.HarvestController;
 import interface_adapter.harvest.HarvestPresenter;
+import interface_adapter.harvest.HarvestCountSynchronizer;
 import interface_adapter.leaderboard.LeaderboardController;
 import interface_adapter.leaderboard.LeaderboardPresenter;
 import interface_adapter.leaderboard.LeaderboardViewModel;
@@ -140,6 +141,7 @@ public class AppBuilder {
                 plotDataAccess, harvestRecordDataAccess, harvestOutputBoundary);
         final HarvestController harvestController = new HarvestController(harvestInteractor);
         loggedInView.setHarvestController(harvestController);
+        loggedInViewModel.addListener(new HarvestCountSynchronizer(loggedInViewModel, harvestRecordDataAccess));
         return this;
     }
 

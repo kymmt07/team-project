@@ -24,7 +24,7 @@ public class PlantFlowerInteractorTest {
 
         final boolean[] successCalled = {false};
 
-        // creates a successPresenter that tests whether the test case is as we expect
+        // creates an anonymous successPresenter that tests whether the test case is as we expect
         PlantFlowerOutputBoundary successPresenter = new PlantFlowerOutputBoundary() {
             @ Override
             public void prepareSuccessView(PlantFlowerOutputData result) {

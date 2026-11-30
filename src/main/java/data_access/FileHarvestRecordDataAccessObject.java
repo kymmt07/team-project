@@ -2,6 +2,7 @@ package data_access;
 
 import entity.HarvestRecord;
 import use_case.leaderboard.LeaderboardRecordDataAccessInterface;
+import use_case.harvest.HarvestRecordDataAccessInterface;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -19,7 +20,8 @@ import java.util.Map;
  * Keeps each player's HarvestRecord in a local csv file so it survives restarts.
  * Usernames are URL-encoded in the file, so commas or spaces in a name are safe.
  */
-public class FileHarvestRecordDataAccessObject implements LeaderboardRecordDataAccessInterface {
+public class FileHarvestRecordDataAccessObject
+        implements LeaderboardRecordDataAccessInterface, HarvestRecordDataAccessInterface {
 
     private static final String HEADER = "username,harvestCount,visibility";
 

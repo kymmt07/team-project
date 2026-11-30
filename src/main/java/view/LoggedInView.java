@@ -5,6 +5,8 @@ import interface_adapter.logged_in.LoggedInViewModel;
 import interface_adapter.logged_in.LoggedInViewModelListener;
 
 import interface_adapter.grow_flower.GrowController;
+import interface_adapter.harvest.HarvestController;
+import interface_adapter.leaderboard.LeaderboardController;
 import interface_adapter.plant_flower.PlantController;
 
 import javax.swing.*;
@@ -33,9 +35,13 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
     private final JButton[][] squares = new JButton[GRID_SIZE][GRID_SIZE];
     private final JButton galleryButton = new JButton("Gallery");
     private final JLabel numberPlants = new JLabel("Plants in Gallery: 0", SwingConstants.CENTER);
+    private final JButton leaderboardButton = new JButton("Leaderboard");
+    private final JLabel harvestCountLabel = new JLabel("Harvested: 0", SwingConstants.CENTER);
 
     private GrowController growController;
     private PlantController plantController;
+    private HarvestController harvestController;
+    private LeaderboardController leaderboardController;
 
     public LoggedInView(LoggedInViewModel loggedInViewModel) {
         this.loggedInViewModel = loggedInViewModel;
@@ -55,10 +61,13 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
             }
         }
 
-        final JPanel galleryInfo = new JPanel(new GridLayout(2, 1));
+        final JPanel galleryInfo = new JPanel(new GridLayout(4, 1));
         galleryButton.addActionListener(evt -> galleryButtonClicked());
         galleryInfo.add(galleryButton);
         galleryInfo.add(numberPlants);
+        leaderboardButton.addActionListener(evt -> leaderboardButtonClicked());
+        galleryInfo.add(leaderboardButton);
+        galleryInfo.add(harvestCountLabel);
 
         setLayout(new BorderLayout());
         add(grid, BorderLayout.CENTER);
@@ -70,6 +79,14 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
     }
 
     public void setPlantController(PlantController plantController) {this.plantController = plantController;}
+
+    public void setHarvestController(HarvestController harvestController) {
+        this.harvestController = harvestController;
+    }
+
+    public void setLeaderboardController(LeaderboardController leaderboardController) {
+        this.leaderboardController = leaderboardController;
+    }
 
     // Just for convenience and that plotID can be only int, setting the plotID from 1-9.
     private int getPlotID(int row, int col) {
@@ -117,11 +134,30 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
             menu.show(clickedSquare, x, y);
         }
 
-        // TODO: CODE HARVEST ACTIONS
+        // Harvest Actions
+        if ("BIG".equals(plotState)) {
+            final JPopupMenu menu = new JPopupMenu();
+            final JMenuItem harvestItem = new JMenuItem("Harvest flower at plot " + plotID);
+
+            harvestItem.addActionListener(evt -> harvestController.execute(
+                    plotID, loggedInViewModel.getState().getUsername()));
+
+            menu.add(harvestItem);
+
+            final JButton clickedSquare = squares[row][col];
+            final int x = (clickedSquare.getWidth() - menu.getPreferredSize().width) / 2;
+            final int y = (clickedSquare.getHeight() - menu.getPreferredSize().height) / 2;
+
+            menu.show(clickedSquare, x, y);
+        }
     }
 
     private void galleryButtonClicked(){
         // TODO: CODE GALLERY
+    }
+
+    private void leaderboardButtonClicked() {
+        leaderboardController.viewLeaderboard(loggedInViewModel.getState().getUsername());
     }
 
     @Override
@@ -141,7 +177,7 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
                 updatePlotDisplay(row, col, plotID, state);
             }
         }
-
+        harvestCountLabel.setText("Harvested: " + state.getHarvestCount());
         if (state.getPlotError() != null) {
             final String errorMessage = state.getPlotError();
             state.setPlotError(null);

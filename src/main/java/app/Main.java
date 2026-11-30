@@ -13,6 +13,9 @@ public class Main {
                 .addLoginUseCase()
                 .addPlantUseCase()
                 .addGrowUseCase()
+                .addHarvestUseCase()
+                .addLeaderboardView()
+                .addLeaderboardUseCase()
                 .build();
 
         SwingUtilities.invokeLater(() -> {

@@ -9,6 +9,7 @@ public class LoggedInState {
     private final Map<Integer, String> plotStates = new HashMap<>();
     private final Map<Integer, Integer> flowerVariants = new HashMap<>();
     private String plotError;
+    private int harvestCount;
 
     public String getUsername(){
         return this.username;
@@ -37,4 +38,12 @@ public class LoggedInState {
     public int getFlowerVariant(int plotID) {return flowerVariants.getOrDefault(plotID, 0);}
 
     public void setFlowerVariant(int plotID, int variant) {flowerVariants.put(plotID, variant);}
+
+    public int getHarvestCount() {
+        return harvestCount;
+    }
+
+    public void setHarvestCount(int harvestCount) {
+        this.harvestCount = harvestCount;
+    }
 }

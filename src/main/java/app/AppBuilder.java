@@ -2,6 +2,8 @@ package app;
 
 import data_access.FileUserDataAccessObject;
 import data_access.PlotDataAccess;
+import data_access.FileHarvestRecordDataAccessObject;
+import data_access.FirebaseLeaderboardGateway;
 
 import entity.UserFactory;
 import entity.FlowerPlot;
@@ -17,6 +19,11 @@ import interface_adapter.signup.SignupController;
 import interface_adapter.signup.SignupPresenter;
 import interface_adapter.grow_flower.GrowController;
 import interface_adapter.grow_flower.GrowPresenter;
+import interface_adapter.harvest.HarvestController;
+import interface_adapter.harvest.HarvestPresenter;
+import interface_adapter.leaderboard.LeaderboardController;
+import interface_adapter.leaderboard.LeaderboardPresenter;
+import interface_adapter.leaderboard.LeaderboardViewModel;
 
 import use_case.login.LoginInputBoundary;
 import use_case.login.LoginInteractor;
@@ -30,10 +37,15 @@ import use_case.signup.SignupOutputBoundary;
 import use_case.grow_flower.GrowFlowerInputBoundary;
 import use_case.grow_flower.GrowFlowerInteractor;
 import use_case.grow_flower.GrowFlowerOutputBoundary;
+import use_case.harvest.HarvestFlowerInputBoundary;
+import use_case.harvest.HarvestFlowerInteractor;
+import use_case.harvest.HarvestFlowerOutputBoundary;
+import use_case.leaderboard.LeaderboardInteractor;
 
 import view.LoggedInView;
 import view.LoginSignupView;
 import view.ViewManager;
+import view.LeaderboardView;
 
 import javax.swing.*;
 import java.awt.*;
@@ -58,6 +70,14 @@ public class AppBuilder {
     private LoggedInViewModel loggedInViewModel;
 
     private final PlotDataAccess plotDataAccess = new PlotDataAccess();
+
+    private static final String FIREBASE_URL = "https://csc207game-default-rtdb.firebaseio.com";
+
+    private final FileHarvestRecordDataAccessObject harvestRecordDataAccess =
+            new FileHarvestRecordDataAccessObject("harvest_records.csv");
+
+    private LeaderboardView leaderboardView;
+    private LeaderboardViewModel leaderboardViewModel;
 
     public AppBuilder(){
         cardPanel.setLayout(cardLayout);
@@ -111,6 +131,33 @@ public class AppBuilder {
         final GrowFlowerInputBoundary growInteractor = new GrowFlowerInteractor(plotDataAccess, growFlowerOutputBoundary);
         final GrowController growController = new GrowController(growInteractor);
         loggedInView.setGrowController(growController);
+        return this;
+    }
+
+    public AppBuilder addHarvestUseCase() {
+        final HarvestFlowerOutputBoundary harvestOutputBoundary = new HarvestPresenter(loggedInViewModel);
+        final HarvestFlowerInputBoundary harvestInteractor = new HarvestFlowerInteractor(
+                plotDataAccess, harvestRecordDataAccess, harvestOutputBoundary);
+        final HarvestController harvestController = new HarvestController(harvestInteractor);
+        loggedInView.setHarvestController(harvestController);
+        return this;
+    }
+
+    public AppBuilder addLeaderboardView() {
+        leaderboardViewModel = new LeaderboardViewModel();
+        leaderboardView = new LeaderboardView(leaderboardViewModel, loggedInViewModel, viewManagerModel);
+        cardPanel.add(leaderboardView, LeaderboardViewModel.VIEW_NAME);
+        return this;
+    }
+
+    public AppBuilder addLeaderboardUseCase() {
+        final LeaderboardPresenter leaderboardPresenter =
+                new LeaderboardPresenter(leaderboardViewModel, viewManagerModel);
+        final LeaderboardInteractor leaderboardInteractor = new LeaderboardInteractor(
+                harvestRecordDataAccess, new FirebaseLeaderboardGateway(FIREBASE_URL), leaderboardPresenter);
+        final LeaderboardController leaderboardController = new LeaderboardController(leaderboardInteractor);
+        leaderboardView.setLeaderboardController(leaderboardController);
+        loggedInView.setLeaderboardController(leaderboardController);
         return this;
     }
 

@@ -41,4 +41,11 @@ public class FlowerPlot {
         }
         this.state = SMALL;
     }
+
+    public void harvest() {
+        if (!BIG.equals(state)) {
+            throw new IllegalStateException("Only a big flower can be harvested.");
+        }
+        this.state = EMPTY;
+    }
 }

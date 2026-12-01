@@ -62,6 +62,7 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
                 final int c = col;
                 final JButton square = new JButton();
                 square.setIcon(emptyPlot);
+                square.setPressedIcon(emptyPlot);
                 square.setPreferredSize(new Dimension(SQUARE_SIZE, SQUARE_SIZE));
                 square.addActionListener(evt -> squareClicked(r,c));
                 squares[row][col] = square;
@@ -256,6 +257,8 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
                     squares[row][col].setIcon(bigRedFlower);
             }
         }
+
+        squares[row][col].setPressedIcon(squares[row][col].getIcon());
     }
 
     // TODO: CODE PLANT COUNT

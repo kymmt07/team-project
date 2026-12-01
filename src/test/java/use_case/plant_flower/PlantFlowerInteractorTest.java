@@ -16,7 +16,7 @@ public class PlantFlowerInteractorTest {
 
     @ Test
     void successTest() {
-        PlantFlowerInputData inputData = new PlantFlowerInputData(1);
+        PlantFlowerInputData inputData = new PlantFlowerInputData(1, 1);
         FakePlotDataAccess fakePlotDataAccess = new FakePlotDataAccess();
 
         // for the success test, we need to add an empty plot to the DAO
@@ -30,6 +30,7 @@ public class PlantFlowerInteractorTest {
             public void prepareSuccessView(PlantFlowerOutputData result) {
                 successCalled[0] = true;
                 assertEquals(FlowerPlot.SMALL, result.getState());
+                assertEquals(1, result.getFlowerVariant());
             }
 
             @Override
@@ -53,7 +54,7 @@ public class PlantFlowerInteractorTest {
 
     @ Test
     void failureAlreadyOccupiedTest() {
-        PlantFlowerInputData inputData = new PlantFlowerInputData(1);
+        PlantFlowerInputData inputData = new PlantFlowerInputData(1, 1);
         FakePlotDataAccess fakePlotDataAccess = new FakePlotDataAccess();
 
         fakePlotDataAccess.savePlot(new FlowerPlot(1, FlowerPlot.SMALL));
@@ -69,7 +70,7 @@ public class PlantFlowerInteractorTest {
             public void prepareFailView(String error) {
                 failCalled[0] = true;
 
-                assertEquals("Only an empty plot can be planted.", error);
+                assertEquals("The selected plot is already occupied", error);
             }
         };
 
@@ -78,7 +79,6 @@ public class PlantFlowerInteractorTest {
 
         assertTrue(failCalled[0]);
     }
-
 
 
     /** In-memory stand-in for the real DAO, so no file is touched. */
@@ -97,8 +97,5 @@ public class PlantFlowerInteractorTest {
             plots.put(plot.getPlotID(), plot);
         }
     }
-
-
-
 
 }

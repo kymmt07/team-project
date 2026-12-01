@@ -262,9 +262,40 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
     // changeCountLabel.setText("Plants in Gallery: " + stat.getChangeCount());
 
     private ImageIcon loadScaledIcon(String path) {
-        ImageIcon icon = new ImageIcon(Objects.requireNonNull(getClass().getResource(path)));
-        Image scaledImage = icon.getImage().getScaledInstance(SQUARE_SIZE, SQUARE_SIZE, Image.SCALE_SMOOTH);
-        return new ImageIcon(scaledImage);
+        return new ImageIcon(
+                Objects.requireNonNull(getClass().getResource(path))) {
+
+            @Override
+            public int getIconWidth() {
+                return SQUARE_SIZE;
+            }
+
+            @Override
+            public int getIconHeight() {
+                return SQUARE_SIZE;
+            }
+
+            @Override
+            public void paintIcon(Component c, Graphics g, int x, int y) {
+                int size = Math.min(c.getWidth(), c.getHeight()) - 8;
+
+                if (size <= 0) {
+                    return;
+                }
+
+                int drawX = (c.getWidth() - size) / 2;
+                int drawY = (c.getHeight() - size) / 2;
+
+                Graphics2D g2 = (Graphics2D) g.create();
+
+                g2.setRenderingHint(
+                        RenderingHints.KEY_INTERPOLATION,
+                        RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
+
+                g2.drawImage(getImage(), drawX, drawY, size, size, c);
+                g2.dispose();
+            }
+        };
     }
 
 }

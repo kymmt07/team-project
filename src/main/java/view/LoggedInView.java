@@ -28,6 +28,14 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
 
     private final ImageIcon emptyPlot = loadScaledIcon("/display_images/empty_plot.png");
 
+    private final ImageIcon bigRedFlower = loadScaledIcon("/display_images/big_red_flower.png");
+
+    private final ImageIcon bigBlueFlower = loadScaledIcon("/display_images/big_blue_flower.png");
+
+    private final ImageIcon bigYellowFlower = loadScaledIcon("/display_images/big_yellow_flower.png");
+
+    private final ImageIcon bigPurpleFlower = loadScaledIcon("/display_images/big_purple_flower.png");
+
     private static final int GRID_SIZE = 3;
     private static final int SQUARE_SIZE = 80;
 
@@ -54,6 +62,7 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
                 final int c = col;
                 final JButton square = new JButton();
                 square.setIcon(emptyPlot);
+                square.setPressedIcon(emptyPlot);
                 square.setPreferredSize(new Dimension(SQUARE_SIZE, SQUARE_SIZE));
                 square.addActionListener(evt -> squareClicked(r,c));
                 squares[row][col] = square;
@@ -236,18 +245,70 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
         }
 
         else if ("BIG".equals(plotState)) {
-            squares[row][col].setIcon(null);
-            squares[row][col].setText(plotState);
+
+            final int variant = state.getFlowerVariant(plotID);
+
+            squares[row][col].setText("");
+
+            switch (variant) {
+                case 0:
+                    squares[row][col].setIcon(bigRedFlower);
+                    break;
+                case 1:
+                    squares[row][col].setIcon(bigBlueFlower);
+                    break;
+                case 2:
+                    squares[row][col].setIcon(bigYellowFlower);
+                    break;
+                case 3:
+                    squares[row][col].setIcon(bigPurpleFlower);
+                    break;
+                default:
+                    squares[row][col].setIcon(bigRedFlower);
+            }
         }
+
+        squares[row][col].setPressedIcon(squares[row][col].getIcon());
     }
 
     // TODO: CODE PLANT COUNT
     // changeCountLabel.setText("Plants in Gallery: " + stat.getChangeCount());
 
     private ImageIcon loadScaledIcon(String path) {
-        ImageIcon icon = new ImageIcon(Objects.requireNonNull(getClass().getResource(path)));
-        Image scaledImage = icon.getImage().getScaledInstance(SQUARE_SIZE, SQUARE_SIZE, Image.SCALE_SMOOTH);
-        return new ImageIcon(scaledImage);
+        return new ImageIcon(
+                Objects.requireNonNull(getClass().getResource(path))) {
+
+            @Override
+            public int getIconWidth() {
+                return SQUARE_SIZE;
+            }
+
+            @Override
+            public int getIconHeight() {
+                return SQUARE_SIZE;
+            }
+
+            @Override
+            public void paintIcon(Component c, Graphics g, int x, int y) {
+                int size = Math.min(c.getWidth(), c.getHeight()) - 8;
+
+                if (size <= 0) {
+                    return;
+                }
+
+                int drawX = (c.getWidth() - size) / 2;
+                int drawY = (c.getHeight() - size) / 2;
+
+                Graphics2D g2 = (Graphics2D) g.create();
+
+                g2.setRenderingHint(
+                        RenderingHints.KEY_INTERPOLATION,
+                        RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
+
+                g2.drawImage(getImage(), drawX, drawY, size, size, c);
+                g2.dispose();
+            }
+        };
     }
 
 }

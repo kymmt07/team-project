@@ -106,10 +106,20 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
         // Plant Actions
         if ("EMPTY".equals(plotState)) {
             final JPopupMenu menu = new JPopupMenu();
-            final JMenuItem plantFlowerOption = new JMenuItem("click to plant 🌷");
+            final JMenuItem redFlowerOption = new JMenuItem("plant red flowers");
+            final JMenuItem blueFlowerOption = new JMenuItem("plant blue flowers");
+            final JMenuItem yellowFlowerOption = new JMenuItem("plant yellow flowers");
+            final JMenuItem purpleFlowerOption = new JMenuItem("plant purple flowers");
 
-            plantFlowerOption.addActionListener(evt -> plantController.execute(plotID));
-            menu.add(plantFlowerOption);
+            redFlowerOption.addActionListener(evt -> plantController.execute(plotID, 0));
+            blueFlowerOption.addActionListener(evt -> plantController.execute(plotID, 1));
+            yellowFlowerOption.addActionListener(evt -> plantController.execute(plotID, 2));
+            purpleFlowerOption.addActionListener(evt -> plantController.execute(plotID, 3));
+
+            menu.add(redFlowerOption);
+            menu.add(blueFlowerOption);
+            menu.add(yellowFlowerOption);
+            menu.add(purpleFlowerOption);
 
             final JButton clickedSquare = squares[row][col];
             final int x = (clickedSquare.getWidth() - menu.getPreferredSize().width) / 2;

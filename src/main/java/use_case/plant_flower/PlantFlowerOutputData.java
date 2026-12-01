@@ -4,10 +4,12 @@ public class PlantFlowerOutputData {
 
     private final int plotID;
     private final String state;
+    private final int flowerVariant;
 
-    public PlantFlowerOutputData(int plotID, String state) {
+    public PlantFlowerOutputData(int plotID, String state, int flowerVariant) {
         this.plotID = plotID;
         this.state = state;
+        this.flowerVariant = flowerVariant;
     }
 
     public int getPlotID() {
@@ -17,4 +19,6 @@ public class PlantFlowerOutputData {
     public String getState() {
         return state;
     }
+
+    public int getFlowerVariant() { return flowerVariant;}
 }

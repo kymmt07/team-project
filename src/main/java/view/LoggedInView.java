@@ -28,6 +28,14 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
 
     private final ImageIcon emptyPlot = loadScaledIcon("/display_images/empty_plot.png");
 
+    private final ImageIcon bigRedFlower = loadScaledIcon("/display_images/big_red_flower.png");
+
+    private final ImageIcon bigBlueFlower = loadScaledIcon("/display_images/big_blue_flower.png");
+
+    private final ImageIcon bigYellowFlower = loadScaledIcon("/display_images/big_yellow_flower.png");
+
+    private final ImageIcon bigPurpleFlower = loadScaledIcon("/display_images/big_purple_flower.png");
+
     private static final int GRID_SIZE = 3;
     private static final int SQUARE_SIZE = 80;
 
@@ -226,8 +234,27 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
         }
 
         else if ("BIG".equals(plotState)) {
-            squares[row][col].setIcon(null);
-            squares[row][col].setText(plotState);
+
+            final int variant = state.getFlowerVariant(plotID);
+
+            squares[row][col].setText("");
+
+            switch (variant) {
+                case 0:
+                    squares[row][col].setIcon(bigRedFlower);
+                    break;
+                case 1:
+                    squares[row][col].setIcon(bigBlueFlower);
+                    break;
+                case 2:
+                    squares[row][col].setIcon(bigYellowFlower);
+                    break;
+                case 3:
+                    squares[row][col].setIcon(bigPurpleFlower);
+                    break;
+                default:
+                    squares[row][col].setIcon(bigRedFlower);
+            }
         }
     }
 

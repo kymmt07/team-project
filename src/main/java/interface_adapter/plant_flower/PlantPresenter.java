@@ -1,5 +1,4 @@
 package interface_adapter.plant_flower;
-import java.util.Random;
 
 import interface_adapter.logged_in.LoggedInState;
 import interface_adapter.logged_in.LoggedInViewModel;
@@ -20,9 +19,7 @@ public class PlantPresenter implements PlantFlowerOutputBoundary {
     public void prepareSuccessView(PlantFlowerOutputData result) {
         LoggedInState state = loggedInViewModel.getState();
         state.setPlotState(result.getPlotID(), result.getState());
-        // each flower gets assigned a random color variant when planted
-        Random random = new Random();
-        state.setFlowerVariant(result.getPlotID(), random.nextInt(4)); // 1 random of 4 flower color types
+        state.setFlowerVariant(result.getPlotID(), result.getFlowerVariant());
 
         loggedInViewModel.notifyStateChanged();
     }

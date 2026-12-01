@@ -32,7 +32,7 @@ public class PlantFlowerInteractor implements PlantFlowerInputBoundary {
         plot.plant();
         plotDataAccess.savePlot(plot);
 
-        PlantFlowerOutputData plantResult = new PlantFlowerOutputData(plotID, plot.getState());
+        PlantFlowerOutputData plantResult = new PlantFlowerOutputData(plotID, plot.getState(), plantRequest.getFlowerVariant());
 
         plantPresenter.prepareSuccessView(plantResult);
     }

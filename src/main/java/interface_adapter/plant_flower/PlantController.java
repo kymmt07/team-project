@@ -11,8 +11,8 @@ public class PlantController {
         this.plantFlowerUseCase = plantFlowerUseCase;
     }
 
-    public void execute(int plotID) {
-        PlantFlowerInputData plantRequest = new PlantFlowerInputData(plotID);
+    public void execute(int plotID, int flowerVariant) {
+        PlantFlowerInputData plantRequest = new PlantFlowerInputData(plotID, flowerVariant);
         plantFlowerUseCase.execute(plantRequest);
     }
 }

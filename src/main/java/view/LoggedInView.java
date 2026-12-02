@@ -11,30 +11,29 @@ import interface_adapter.plant_flower.PlantController;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Objects;
 
 
 public class LoggedInView extends JPanel implements LoggedInViewModelListener {
-    // used loadScaledIcon helper method bc setting the variable to a new ImageIcon resulted in image being too small
-    private final ImageIcon redFlower =
-            loadScaledIcon("/display_images/small_red_flower.png");
 
-    private final ImageIcon blueFlower =
-            loadScaledIcon("/display_images/small_blue_flower.png");
+    private final FlowerImageManager imageManager = FlowerImageManager.getInstance();
 
-    private final ImageIcon yellowFlower = loadScaledIcon("/display_images/small_yellow_flower.png");
+    private final ImageIcon redFlower = imageManager.getSmallFlower(0);
 
-    private final ImageIcon purpleFlower = loadScaledIcon("/display_images/small_purple_flower.png");
+    private final ImageIcon blueFlower = imageManager.getSmallFlower(1);
 
-    private final ImageIcon emptyPlot = loadScaledIcon("/display_images/empty_plot.png");
+    private final ImageIcon yellowFlower = imageManager.getSmallFlower(2);
 
-    private final ImageIcon bigRedFlower = loadScaledIcon("/display_images/big_red_flower.png");
+    private final ImageIcon purpleFlower = imageManager.getSmallFlower(3);
 
-    private final ImageIcon bigBlueFlower = loadScaledIcon("/display_images/big_blue_flower.png");
+    private final ImageIcon emptyPlot = imageManager.getEmptyPlot();
 
-    private final ImageIcon bigYellowFlower = loadScaledIcon("/display_images/big_yellow_flower.png");
+    private final ImageIcon bigRedFlower = imageManager.getBigFlower(0);
 
-    private final ImageIcon bigPurpleFlower = loadScaledIcon("/display_images/big_purple_flower.png");
+    private final ImageIcon bigBlueFlower = imageManager.getBigFlower(1);
+
+    private final ImageIcon bigYellowFlower = imageManager.getBigFlower(2);
+
+    private final ImageIcon bigPurpleFlower = imageManager.getBigFlower(3);
 
     private static final int GRID_SIZE = 3;
     private static final int SQUARE_SIZE = 80;
@@ -268,45 +267,4 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
 
         squares[row][col].setPressedIcon(squares[row][col].getIcon());
     }
-
-    // TODO: CODE PLANT COUNT
-    // changeCountLabel.setText("Plants in Gallery: " + stat.getChangeCount());
-
-    private ImageIcon loadScaledIcon(String path) {
-        return new ImageIcon(
-                Objects.requireNonNull(getClass().getResource(path))) {
-
-            @Override
-            public int getIconWidth() {
-                return SQUARE_SIZE;
-            }
-
-            @Override
-            public int getIconHeight() {
-                return SQUARE_SIZE;
-            }
-
-            @Override
-            public void paintIcon(Component c, Graphics g, int x, int y) {
-                int size = Math.min(c.getWidth(), c.getHeight()) - 8;
-
-                if (size <= 0) {
-                    return;
-                }
-
-                int drawX = (c.getWidth() - size) / 2;
-                int drawY = (c.getHeight() - size) / 2;
-
-                Graphics2D g2 = (Graphics2D) g.create();
-
-                g2.setRenderingHint(
-                        RenderingHints.KEY_INTERPOLATION,
-                        RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
-
-                g2.drawImage(getImage(), drawX, drawY, size, size, c);
-                g2.dispose();
-            }
-        };
-    }
-
 }

@@ -139,13 +139,13 @@ Use Case 6
 - Main success scenario:
   1. Player clicks the "Gallery" button.
   2. System retrieves the player's saved Gallery records.
-  3. System displays up to 12 of the player's most recently harvest flowers in a 3*4 grid, preserving their harvest order.
+  3. System displays up to 12 of the player's most recently harvested flowers in a 3*4 grid, preserving their harvest order.
   4. Player views their Gallery.
   5. Player clicks "Back to Farm" to return to the farm view.
 - Extensions:
   - 2a. The player has not harvested any flowers yet, so the system displays an empty gallery.
   - 2b. The saved Gallery records cannot be retrieved, so the system displays an error message.
-  - 3a. The player has harvested fewer than 12 flowers, so the remaining slots remains empty.
+  - 3a. The player has harvested fewer than 12 flowers, so the remaining slots remain empty.
   - 3b. If the player has harvested more than 12 flowers, only the 12 most recently harvested flowers are displayed.
 - Success outcome: The player can view their most recently harvested flowers, including those collected in previous game sessions. 
 
@@ -196,6 +196,17 @@ Use Case 6
   - getUsername(): String
   - getHarvestCount(): int
 
+### GalleryRecord
+- Instance variables:
+  - username: String
+  - flowers: List<Integer>, initially empty
+- Class constant:
+  - MAX_CAPACITY: int (12)
+- Methods:
+  - getUsername(): String
+  - getFlowers(): List<Integer>
+  - addFlower(int): adds a harvested flower by its color variant. If the number of flowers exceeds 12, removes the oldest flower.
+
 ### Entities
 
 (Add additional entities as needed.)
@@ -238,7 +249,8 @@ Use Case 6
    (click elsewhere to cancel)
 4. once you have a small flower planted, you can click on it to grow it into a bigger flower via a similar process
 5. once you have a big flower, you can do the same to harvest it
-6. click on the gallery to view all the flowers you've harvested, as well as the leaderboard across players of the game.
+6. click on the gallery to view up to 12 most recent flowers you've harvested
+7. click on the leaderboard to view top 3 players of most harvest count of the game, and choose whether to participate in the ranking.
 ---
 
 ## Notes

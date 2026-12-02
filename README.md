@@ -144,7 +144,6 @@ Use Case 6
   5. Player clicks "Back to Farm" to return to the farm view.
 - Extensions:
   - 2a. The player has not harvested any flowers yet, so the system displays an empty gallery.
-  - 2b. The saved Gallery records cannot be retrieved, so the system displays an error message.
   - 3a. The player has harvested fewer than 12 flowers, so the remaining slots remain empty.
   - 3b. If the player has harvested more than 12 flowers, only the 12 most recently harvested flowers are displayed.
 - Success outcome: The player can view their most recently harvested flowers, including those collected in previous game sessions. 

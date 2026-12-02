@@ -46,4 +46,13 @@ public class LoggedInState {
     public void setHarvestCount(int harvestCount) {
         this.harvestCount = harvestCount;
     }
+
+    public void clearPlots() {
+        plotStates.clear();
+        flowerVariants.clear();
+    }
+
+    public java.util.Set<Integer> getPlotIds() {
+        return new java.util.HashSet<>(plotStates.keySet());
+    }
 }

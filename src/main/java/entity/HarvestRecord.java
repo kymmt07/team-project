@@ -1,5 +1,9 @@
 package entity;
 
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * A player's harvest count and whether it is shared on the leaderboard.
  * Visibility is "unset" until the player chooses, then "public" or "private".
@@ -9,10 +13,14 @@ public class HarvestRecord {
     public static final String UNSET = "unset";
     public static final String PUBLIC = "public";
     public static final String PRIVATE = "private";
+    public static final String EMPTY_PLOT = "EMPTY";
 
     private final String username;
     private int harvestCount;
     private String visibility;
+
+    private final Map<Integer, String> plotStates = new HashMap<>();
+    private final Map <Integer, Integer> flowerVariants = new HashMap<>();
 
     public HarvestRecord(String username) {
         this(username, 0, UNSET);
@@ -57,5 +65,22 @@ public class HarvestRecord {
                 && !PRIVATE.equals(visibility)) {
             throw new IllegalArgumentException("Unknown visibility: " + visibility);
         }
+    }
+
+    public String getPlotState(int plotId) {
+        return plotStates.getOrDefault(plotId, EMPTY_PLOT);
+    }
+
+    public int getFlowerVariant(int plotId) {
+        return flowerVariants.getOrDefault(plotId, 0);
+    }
+
+    public void setPlot(int plotId, String state, int variant) {
+        plotStates.put(plotId, state);
+        flowerVariants.put(plotId, variant);
+    }
+
+    public Map<Integer, String> getPlotStates() {
+        return Collections.unmodifiableMap(plotStates);
     }
 }

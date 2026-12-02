@@ -141,7 +141,8 @@ public class AppBuilder {
                 plotDataAccess, harvestRecordDataAccess, harvestOutputBoundary);
         final HarvestController harvestController = new HarvestController(harvestInteractor);
         loggedInView.setHarvestController(harvestController);
-        loggedInViewModel.addListener(new HarvestCountSynchronizer(loggedInViewModel, harvestRecordDataAccess));
+        loggedInViewModel.addListener(new HarvestCountSynchronizer(
+                loggedInViewModel, harvestRecordDataAccess, plotDataAccess));
         return this;
     }
 

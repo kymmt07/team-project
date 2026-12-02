@@ -1,5 +1,7 @@
 package interface_adapter.harvest;
 
+import data_access.PlotDataAccessInterface;
+import entity.FlowerPlot;
 import entity.HarvestRecord;
 import interface_adapter.logged_in.LoggedInViewModel;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,11 +16,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class HarvestCountSynchronizerTest {
 
     private final FakeRecords records = new FakeRecords();
+    private final FakePlots plots = new FakePlots();
     private final LoggedInViewModel viewModel = new LoggedInViewModel();
 
     @BeforeEach
     void connect() {
-        viewModel.addListener(new HarvestCountSynchronizer(viewModel, records));
+        viewModel.addListener(new HarvestCountSynchronizer(viewModel, records, plots));
     }
 
     @Test
@@ -73,6 +76,20 @@ class HarvestCountSynchronizerTest {
         @Override
         public void save(HarvestRecord record) {
             stored.put(record.getUsername(), record);
+        }
+    }
+
+    private static class FakePlots implements PlotDataAccessInterface {
+        private final Map<Integer, FlowerPlot> stored = new HashMap<>();
+
+        @Override
+        public FlowerPlot getPlot(int plotId) {
+            return stored.get(plotId);
+        }
+
+        @Override
+        public void savePlot(FlowerPlot plot) {
+            stored.put(plot.getPlotID(), plot);
         }
     }
 }

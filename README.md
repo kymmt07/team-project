@@ -31,11 +31,13 @@ entertainment
 
 ### 3. As a player, I want to grow my flower from the small stage to the big stage.
 
-### 4. As a player, I want to harvest my fully grown flowers so that they are counted in my Gallery.
+### 4. As a player, I want to harvest my fully grown flowers so that they are counted in my total harvest number.
 
 ### 5. As a player, I want to see a leaderboard of harvest counts and choose 
 ### whether my own count is public or private,so that I can compare with others while 
 ### controlling what I share.
+
+### 6. As a player, I want to view my recently harvested flowers in my personal Gallery.
 
 ---
 
@@ -127,6 +129,26 @@ Use Case 5
   - 6a. There are fewer than three entries, so the system shows all of them.
   - 6b. The player switches between Public and Private, so the system saves the new choice, uploads or removes the player's entry accordingly, and shows the updated leaderboard.
 - Success outcome: The player sees the current top three. The player's choice is saved, and the online leaderboard matches it.
+
+### User Story 6: Gallery
+Use Case 6
+- Name: View Gallery
+- Primary actor: Player
+- Precondition: The player is logged in and viewing their farm.
+- Trigger: The player clicks "Gallery".
+- Main success scenario:
+  1. Player clicks the "Gallery" button.
+  2. System retrieves the player's saved Gallery records.
+  3. System displays up to 12 of the player's most recently harvest flowers in a 3*4 grid, preserving their harvest order.
+  4. Player views their Gallery.
+  5. Player clicks "Back to Farm" to return to the farm view.
+- Extensions:
+  - 2a. The player has not harvested any flowers yet, so the system displays an empty gallery.
+  - 2b. The saved Gallery records cannot be retrieved, so the system displays an error message.
+  - 3a. The player has harvested fewer than 12 flowers, so the remaining slots remains empty.
+  - 3b. If the player has harvested more than 12 flowers, only the 12 most recently harvested flowers are displayed.
+- Success outcome: The player can view their most recently harvested flowers, including those collected in previous game sessions. 
+
 ---
 
 ## Minimal Viable Product (MVP)
@@ -137,7 +159,7 @@ Use Case 5
 
 | Bella | Use Case 2 |
 
-| Angela | Use Case 3 |
+| Angela | Use Case 3, Use Case 6 |
 
 | Tiffany | Use Case 4: Harvest a Flower, Use Case 5: View Leaderboard |
 

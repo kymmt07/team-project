@@ -42,7 +42,6 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
     private final LoggedInViewModel loggedInViewModel;
     private final JButton[][] squares = new JButton[GRID_SIZE][GRID_SIZE];
     private final JButton galleryButton = new JButton("Gallery");
-    private final JLabel numberPlants = new JLabel("Plants in Gallery: 0", SwingConstants.CENTER);
     private final JButton leaderboardButton = new JButton("Leaderboard");
     private final JLabel harvestCountLabel = new JLabel("Harvested: 0", SwingConstants.CENTER);
 
@@ -70,10 +69,9 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
             }
         }
 
-        final JPanel galleryInfo = new JPanel(new GridLayout(4, 1));
+        final JPanel galleryInfo = new JPanel(new GridLayout(3, 1));
         galleryButton.addActionListener(evt -> galleryButtonClicked());
         galleryInfo.add(galleryButton);
-        galleryInfo.add(numberPlants);
         leaderboardButton.addActionListener(evt -> leaderboardButtonClicked());
         galleryInfo.add(leaderboardButton);
         galleryInfo.add(harvestCountLabel);

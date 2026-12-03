@@ -16,6 +16,8 @@ public class Main {
                 .addHarvestUseCase()
                 .addLeaderboardView()
                 .addLeaderboardUseCase()
+                .addGalleryView()
+                .addGalleryUseCase()
                 .build();
 
         SwingUtilities.invokeLater(() -> {

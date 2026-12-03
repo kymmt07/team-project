@@ -14,16 +14,17 @@ public class LeaderboardInteractor implements LeaderboardInputBoundary {
     private final LeaderboardGateway gateway;
     private final LeaderboardOutputBoundary presenter;
 
-    public LeaderboardInteractor(LeaderboardRecordDataAccessInterface recordDataAccess,
-                                 LeaderboardGateway gateway,
-                                 LeaderboardOutputBoundary presenter) {
+    public LeaderboardInteractor(
+            final LeaderboardRecordDataAccessInterface recordDataAccess,
+            final LeaderboardGateway gateway,
+            final LeaderboardOutputBoundary presenter) {
         this.recordDataAccess = recordDataAccess;
         this.gateway = gateway;
         this.presenter = presenter;
     }
 
     @Override
-    public void execute(LeaderboardInputData inputData) {
+    public void execute(final LeaderboardInputData inputData) {
         final String username = inputData.getUsername();
         final String requested = inputData.getRequestedVisibility();
         final List<String> messages = new ArrayList<>();
@@ -44,7 +45,8 @@ public class LeaderboardInteractor implements LeaderboardInputBoundary {
 
         if (HarvestRecord.PUBLIC.equals(record.getVisibility())) {
             try {
-                gateway.submit(new LeaderboardEntry(username, record.getHarvestCount()));
+                gateway.submit(new LeaderboardEntry(
+                        username, record.getHarvestCount()));
             }
             catch (LeaderboardUnavailableException ex) {
                 messages.add("Could not upload your count right now.");
@@ -54,8 +56,7 @@ public class LeaderboardInteractor implements LeaderboardInputBoundary {
         List<LeaderboardEntry> top = new ArrayList<>();
         try {
             top = topEntries(gateway.getAll());
-        }
-        catch (LeaderboardUnavailableException ex) {
+        } catch (LeaderboardUnavailableException ex) {
             messages.add("Could not reach the online leaderboard.");
         }
 
@@ -64,13 +65,14 @@ public class LeaderboardInteractor implements LeaderboardInputBoundary {
                 String.join(" ", messages)));
     }
 
-    private void changeVisibility(HarvestRecord record, String requested, List<String> messages) {
+    private void changeVisibility(final HarvestRecord record,
+                                  final String requested,
+                                  final List<String> messages) {
         if (HarvestRecord.PRIVATE.equals(requested)
                 && HarvestRecord.PUBLIC.equals(record.getVisibility())) {
             try {
                 gateway.remove(record.getUsername());
-            }
-            catch (LeaderboardUnavailableException ex) {
+            } catch (LeaderboardUnavailableException ex) {
                 messages.add("Could not remove your entry, so your count stays public.");
                 return;
             }

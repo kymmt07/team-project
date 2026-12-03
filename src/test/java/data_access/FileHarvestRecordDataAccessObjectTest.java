@@ -1,5 +1,13 @@
 package data_access;
 
+import entity.HarvestRecord;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import java.nio.file.Files;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.nio.file.Path;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -59,4 +67,51 @@ class FileHarvestRecordDataAccessObjectTest {
     assertEquals(5, loaded.getHarvestCount());
     assertEquals(HarvestRecord.PUBLIC, loaded.getVisibility());
   }
+}
+        assertEquals(5, loaded.getHarvestCount());
+        assertEquals(HarvestRecord.PUBLIC, loaded.getVisibility());
+    }
+
+
+    @Test
+    void plotsSurviveARestart() {
+        final HarvestRecord record = new HarvestRecord("tiffany", 1, HarvestRecord.PRIVATE);
+        record.setPlot(2, "BIG", 3);
+        record.setPlot(5, "SMALL", 1);
+        new FileHarvestRecordDataAccessObject(path()).save(record);
+
+        final HarvestRecord loaded = new FileHarvestRecordDataAccessObject(path()).get("tiffany");
+
+        assertEquals("BIG", loaded.getPlotState(2));
+        assertEquals(3, loaded.getFlowerVariant(2));
+        assertEquals("SMALL", loaded.getPlotState(5));
+        assertEquals(1, loaded.getFlowerVariant(5));
+    }
+
+    @Test
+    void oldThreeColumnFileStillLoads() throws Exception {
+        Files.writeString(tempDir.resolve("harvest_records.csv"),
+                "username,harvestCount,visibility\ntiffany,4,public\n");
+
+        final HarvestRecord loaded = new FileHarvestRecordDataAccessObject(path()).get("tiffany");
+
+        assertEquals(4, loaded.getHarvestCount());
+        assertEquals(HarvestRecord.PUBLIC, loaded.getVisibility());
+        assertEquals(HarvestRecord.EMPTY_PLOT, loaded.getPlotState(1));
+    }
+
+    @Test
+    void wrongHeaderIsRejected() throws Exception {
+        Files.writeString(tempDir.resolve("harvest_records.csv"), "name,score\nx,1\n");
+
+        assertThrows(RuntimeException.class, () -> new FileHarvestRecordDataAccessObject(path()));
+    }
+
+    @Test
+    void badRowIsRejected() throws Exception {
+        Files.writeString(tempDir.resolve("harvest_records.csv"),
+                "username,harvestCount,visibility,plots\nonlyonecolumn\n");
+
+        assertThrows(RuntimeException.class, () -> new FileHarvestRecordDataAccessObject(path()));
+    }
 }

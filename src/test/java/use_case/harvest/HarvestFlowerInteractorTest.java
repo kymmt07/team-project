@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -136,5 +137,35 @@ class HarvestFlowerInteractorTest {
         final FlowerPlot plot = new FlowerPlot(1, FlowerPlot.SMALL);
 
         assertThrows(IllegalStateException.class, plot::harvest);
+    }
+
+    @Test
+    void harvestedFlowerIsAddedToGallery() {
+        final HarvestRecord record = new HarvestRecord("player1");
+        record.setPlot(3, FlowerPlot.BIG, 1);
+        records.save(record);
+
+        plots.savePlot(new FlowerPlot(3, FlowerPlot.BIG));
+
+        interactor.execute(new HarvestFlowerInputData(3, "player1"));
+
+        assertEquals(List.of(1),
+                galleryRecords.get("player1").getFlowers());
+
+        assertEquals(FlowerPlot.EMPTY, plots.getPlot(3).getState());
+        assertEquals(1, records.get("player1").getHarvestCount());
+        assertNull(presenter.error);
+    }
+
+    @Test
+    void failedHarvestDoesNotAddFlowerToGallery() {
+        plots.savePlot(new FlowerPlot(2, FlowerPlot.SMALL));
+
+        interactor.execute(new HarvestFlowerInputData(2, "player1"));
+
+        assertNull(galleryRecords.get("player1"));
+        assertEquals(FlowerPlot.SMALL, plots.getPlot(2).getState());
+        assertEquals("Only a big flower can be harvested.",
+                presenter.error);
     }
 }

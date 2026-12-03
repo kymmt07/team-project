@@ -104,10 +104,11 @@ Use Case 4
   2. System shows the prompt "harvest flower at plot N".
   3. Player clicks the prompt to confirm.
   4. System sets the plot to empty and adds one to the player's harvest count.
-  5. System shows the updated grid and the new harvest count.
+  5. System records the harvested flower in the player's Gallery, preserving its original color.
+  6. System shows the updated grid and the new harvest count.
 - Extensions:
   - None.
-- Success outcome: The plot is empty and the player's harvest count has increased by one.
+- Success outcome: The plot is empty and the player's harvest count has increased by one, and the harvested flower has been recorded in their Gallery.
 
 ### User Story 5: Leaderboard
 Use Case 5
@@ -143,7 +144,7 @@ Use Case 6
   4. Player views their Gallery.
   5. Player clicks "Back to Farm" to return to the farm view.
 - Extensions:
-  - 2a. The player has not harvested any flowers yet, so the system displays an empty gallery.
+  - 2a. The player has not saved Gallery records, so the system displays an empty gallery.
   - 3a. The player has harvested fewer than 12 flowers, so the remaining slots remain empty.
   - 3b. If the player has harvested more than 12 flowers, only the 12 most recently harvested flowers are displayed.
 - Success outcome: The player can view their most recently harvested flowers, including those collected in previous game sessions. 
@@ -248,7 +249,7 @@ Use Case 6
    (click elsewhere to cancel)
 4. once you have a small flower planted, you can click on it to grow it into a bigger flower via a similar process
 5. once you have a big flower, you can do the same to harvest it
-6. click on the gallery to view up to 12 most recent flowers you've harvested
+6. click on the gallery to view up to 12 most recent flowers you've harvested. Click Back to Farm to return to the farm.
 7. click on the leaderboard to view top 3 players of most harvest count of the game, and choose whether to participate in the ranking.
 ---
 

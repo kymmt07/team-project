@@ -65,6 +65,63 @@ class HarvestCountSynchronizerTest {
         assertEquals(2, viewModel.getState().getHarvestCount());
     }
 
+    @Test
+    void loadsSavedPlotsWhenUserLogsIn() {
+        final HarvestRecord record = new HarvestRecord("tiffany");
+        record.setPlot(2, "BIG", 1);
+        records.save(record);
+
+        viewModel.getState().setUsername("tiffany");
+        viewModel.notifyStateChanged();
+
+        assertEquals("BIG", viewModel.getState().getPlotState(2));
+        assertEquals(1, viewModel.getState().getFlowerVariant(2));
+        assertEquals("BIG", plots.getPlot(2).getState());
+    }
+
+    @Test
+    void savesPlotChangesIntoTheRecord() {
+        viewModel.getState().setUsername("tiffany");
+        viewModel.notifyStateChanged();
+
+        viewModel.getState().setPlotState(4, "SMALL");
+        viewModel.getState().setFlowerVariant(4, 2);
+        viewModel.notifyStateChanged();
+
+        assertEquals("SMALL", records.get("tiffany").getPlotState(4));
+        assertEquals(2, records.get("tiffany").getFlowerVariant(4));
+    }
+
+    @Test
+    void emptiedPlotIsClearedInTheRecord() {
+        final HarvestRecord record = new HarvestRecord("tiffany");
+        record.setPlot(3, "BIG", 1);
+        records.save(record);
+
+        viewModel.getState().setUsername("tiffany");
+        viewModel.notifyStateChanged();
+
+        viewModel.getState().setPlotState(3, "EMPTY");
+        viewModel.notifyStateChanged();
+
+        assertEquals("EMPTY", records.get("tiffany").getPlotState(3));
+    }
+
+    @Test
+    void switchingUserReplacesThePlots() {
+        final HarvestRecord first = new HarvestRecord("first");
+        first.setPlot(1, "BIG", 0);
+        records.save(first);
+
+        viewModel.getState().setUsername("first");
+        viewModel.notifyStateChanged();
+
+        viewModel.getState().setUsername("second");
+        viewModel.notifyStateChanged();
+
+        assertEquals("EMPTY", viewModel.getState().getPlotState(1));
+    }
+
     private static class FakeRecords implements HarvestRecordDataAccessInterface {
         private final Map<String, HarvestRecord> stored = new HashMap<>();
 

@@ -66,7 +66,7 @@ public class FileGalleryRecordDataAccessObject implements GalleryRecordDataAcces
                 final GalleryRecord record = new GalleryRecord(username);
 
                 if (!col[1].isEmpty()) {
-                    for (String variant : col[1].split(",", -1)) {
+                    for (String variant : col[1].split(";", -1)) {
                         record.addFlower(Integer.parseInt(variant));
                     }
                 }

@@ -3,6 +3,8 @@ package use_case.harvest;
 import data_access.PlotDataAccess;
 import entity.FlowerPlot;
 import entity.HarvestRecord;
+import entity.GalleryRecord;
+import use_case.gallery.GalleryRecordDataAccessInterface;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
@@ -43,11 +45,26 @@ class HarvestFlowerInteractorTest {
         }
     }
 
+    private static class FakeGalleryRecords implements GalleryRecordDataAccessInterface {
+        private final Map<String, GalleryRecord> map = new HashMap<>();
+
+        @Override
+        public GalleryRecord get(String username) {
+            return map.get(username);
+        }
+
+        @Override
+        public void save(GalleryRecord record) {
+            map.put(record.getUsername(), record);
+        }
+    }
+
     private final PlotDataAccess plots = new PlotDataAccess();
     private final FakeRecords records = new FakeRecords();
     private final FakePresenter presenter = new FakePresenter();
+    private final FakeGalleryRecords galleryRecords = new FakeGalleryRecords();
     private final HarvestFlowerInteractor interactor =
-            new HarvestFlowerInteractor(plots, records, presenter);
+            new HarvestFlowerInteractor(plots, records, presenter, galleryRecords);
 
     @Test
     void harvestingBigFlowerEmptiesPlotAndCountsIt() {

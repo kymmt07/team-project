@@ -152,7 +152,7 @@ public class AppBuilder {
     public AppBuilder addHarvestUseCase() {
         final HarvestFlowerOutputBoundary harvestOutputBoundary = new HarvestPresenter(loggedInViewModel);
         final HarvestFlowerInputBoundary harvestInteractor = new HarvestFlowerInteractor(
-                plotDataAccess, harvestRecordDataAccess, harvestOutputBoundary);
+                plotDataAccess, harvestRecordDataAccess, harvestOutputBoundary, galleryRecordDataAccess);
         final HarvestController harvestController = new HarvestController(harvestInteractor);
         loggedInView.setHarvestController(harvestController);
         loggedInViewModel.addListener(new HarvestCountSynchronizer(

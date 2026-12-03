@@ -46,16 +46,16 @@ public class GalleryView extends JPanel implements GalleryViewModelListener{
         for (int i = 0; i < squares.length; i++) {
             final JLabel square = new JLabel(imageManager.getEmptyPlot(), SwingConstants.CENTER);
 
-            squares.setPreferredSize(new Dimension(SQUARE_SIZE, SQUARE_SIZE));
+            square.setPreferredSize(new Dimension(SQUARE_SIZE, SQUARE_SIZE));
 
-            squres[i] = square;
+            squares[i] = square;
             grid.add(square);
         }
 
         // Back button
         final JButton backButton = new JButton(GalleryViewModel.BACK_BUTTON_LABEL);
 
-        backButton.addActionListner(evt -> {
+        backButton.addActionListener(evt -> {
             viewManagerModel.setState(LoggedInViewModel.VIEW_NAME);
             viewManagerModel.notifyViewChanged();
         });

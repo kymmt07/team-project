@@ -1,9 +1,6 @@
 package data_access;
 
 import entity.HarvestRecord;
-import use_case.leaderboard.LeaderboardRecordDataAccessInterface;
-import use_case.harvest.HarvestRecordDataAccessInterface;
-
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -15,10 +12,12 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import use_case.harvest.HarvestRecordDataAccessInterface;
+import use_case.leaderboard.LeaderboardRecordDataAccessInterface;
 
 /**
- * Keeps each player's HarvestRecord in a local csv file so it survives restarts.
- * Usernames are URL-encoded in the file, so commas or spaces in a name are safe.
+ * Keeps each player's HarvestRecord in a local csv file so it survives restarts. Usernames are
+ * URL-encoded in the file, so commas or spaces in a name are safe.
  */
 public class FileHarvestRecordDataAccessObject
     implements LeaderboardRecordDataAccessInterface, HarvestRecordDataAccessInterface {
@@ -31,6 +30,7 @@ public class FileHarvestRecordDataAccessObject
 
   /**
    * Opens (or creates) the file.
+   *
    * @param csvPath where the file is, for example "harvest_records.csv"
    * @throws RuntimeException if the file cannot be read or has a wrong format
    */
@@ -123,21 +123,19 @@ public class FileHarvestRecordDataAccessObject
   }
 
   private void decodePlots(String encoded, HarvestRecord record) {
-      if (encoded.trim().isEmpty()) {
-          return;
+    if (encoded.trim().isEmpty()) {
+      return;
+    }
+    for (String entry : encoded.split(";")) {
+      if (entry.trim().isEmpty()) {
+        continue;
       }
-      for (String entry : encoded.split(";")) {
-        if (entry.trim().isEmpty()) {
-          continue;
-        }
-        final String[] part = entry.trim().split(":");
-        if (part.length != 3) {
-          throw new RuntimeException("Bad plot entry: " + entry);
-        }
-        record.setPlot(
-                Integer.parseInt(part[0].trim()),
-                part[1].trim(),
-                Integer.parseInt(part[2].trim()));
+      final String[] part = entry.trim().split(":");
+      if (part.length != 3) {
+        throw new RuntimeException("Bad plot entry: " + entry);
       }
+      record.setPlot(
+          Integer.parseInt(part[0].trim()), part[1].trim(), Integer.parseInt(part[2].trim()));
+    }
   }
 }

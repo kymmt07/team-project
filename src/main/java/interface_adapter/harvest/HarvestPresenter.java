@@ -7,29 +7,29 @@ import use_case.harvest.HarvestFlowerOutputData;
 
 public class HarvestPresenter implements HarvestFlowerOutputBoundary {
 
-    private final LoggedInViewModel loggedInViewModel;
+  private final LoggedInViewModel loggedInViewModel;
 
-    public HarvestPresenter(LoggedInViewModel loggedInViewModel) {
-        this.loggedInViewModel = loggedInViewModel;
-    }
+  public HarvestPresenter(LoggedInViewModel loggedInViewModel) {
+    this.loggedInViewModel = loggedInViewModel;
+  }
 
-    @Override
-    public void prepareSuccessView(HarvestFlowerOutputData harvestResult) {
-        final LoggedInState state = loggedInViewModel.getState();
+  @Override
+  public void prepareSuccessView(HarvestFlowerOutputData harvestResult) {
+    final LoggedInState state = loggedInViewModel.getState();
 
-        state.setPlotState(harvestResult.getPlotID(), harvestResult.getState());
-        state.setHarvestCount(harvestResult.getHarvestCount());
-        state.setPlotError(null);
+    state.setPlotState(harvestResult.getPlotID(), harvestResult.getState());
+    state.setHarvestCount(harvestResult.getHarvestCount());
+    state.setPlotError(null);
 
-        loggedInViewModel.notifyStateChanged();
-    }
+    loggedInViewModel.notifyStateChanged();
+  }
 
-    @Override
-    public void prepareFailView(String errorMessage) {
-        final LoggedInState state = loggedInViewModel.getState();
+  @Override
+  public void prepareFailView(String errorMessage) {
+    final LoggedInState state = loggedInViewModel.getState();
 
-        state.setPlotError(errorMessage);
+    state.setPlotError(errorMessage);
 
-        loggedInViewModel.notifyStateChanged();
-    }
+    loggedInViewModel.notifyStateChanged();
+  }
 }

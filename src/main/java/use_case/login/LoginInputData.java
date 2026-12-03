@@ -1,23 +1,21 @@
 package use_case.login;
 
-/**
- * The Input Data for the Login Use Case.
- */
+/** The Input Data for the Login Use Case. */
 public class LoginInputData {
 
-    private final String username;
-    private final String password;
+  private final String username;
+  private final String password;
 
-    public LoginInputData(String username, String password){
-        this.username = username;
-        this.password = password;
-    }
+  public LoginInputData(String username, String password) {
+    this.username = username;
+    this.password = password;
+  }
 
-    String getUsername(){
-        return this.username;
-    }
+  String getUsername() {
+    return this.username;
+  }
 
-    String getPassword(){
-        return this.password;
-    }
+  String getPassword() {
+    return this.password;
+  }
 }

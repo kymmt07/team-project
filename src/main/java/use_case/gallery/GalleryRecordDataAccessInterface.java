@@ -4,7 +4,7 @@ import entity.GalleryRecord;
 
 public interface GalleryRecordDataAccessInterface {
 
-    GalleryRecord get(String username);
+  GalleryRecord get(String username);
 
-    void save(GalleryRecord record);
+  void save(GalleryRecord record);
 }

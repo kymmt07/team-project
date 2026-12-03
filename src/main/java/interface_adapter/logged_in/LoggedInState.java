@@ -5,54 +5,58 @@ import java.util.Map;
 
 public class LoggedInState {
 
-    private String username = "";
-    private final Map<Integer, String> plotStates = new HashMap<>();
-    private final Map<Integer, Integer> flowerVariants = new HashMap<>();
-    private String plotError;
-    private int harvestCount;
+  private String username = "";
+  private final Map<Integer, String> plotStates = new HashMap<>();
+  private final Map<Integer, Integer> flowerVariants = new HashMap<>();
+  private String plotError;
+  private int harvestCount;
 
-    public String getUsername(){
-        return this.username;
-    }
+  public String getUsername() {
+    return this.username;
+  }
 
-    public void setUsername(String username){
-        this.username = username;
-    }
+  public void setUsername(String username) {
+    this.username = username;
+  }
 
-    public String getPlotState(int plotID) {
-        return plotStates.getOrDefault(plotID, "EMPTY");
-    }
+  public String getPlotState(int plotID) {
+    return plotStates.getOrDefault(plotID, "EMPTY");
+  }
 
-    public void setPlotState(int plotID, String state) {
-        plotStates.put(plotID, state);
-    }
+  public void setPlotState(int plotID, String state) {
+    plotStates.put(plotID, state);
+  }
 
-    public String getPlotError() {
-        return plotError;
-    }
+  public String getPlotError() {
+    return plotError;
+  }
 
-    public void setPlotError(String plotError) {
-        this.plotError = plotError;
-    }
+  public void setPlotError(String plotError) {
+    this.plotError = plotError;
+  }
 
-    public int getFlowerVariant(int plotID) {return flowerVariants.getOrDefault(plotID, 0);}
+  public int getFlowerVariant(int plotID) {
+    return flowerVariants.getOrDefault(plotID, 0);
+  }
 
-    public void setFlowerVariant(int plotID, int variant) {flowerVariants.put(plotID, variant);}
+  public void setFlowerVariant(int plotID, int variant) {
+    flowerVariants.put(plotID, variant);
+  }
 
-    public int getHarvestCount() {
-        return harvestCount;
-    }
+  public int getHarvestCount() {
+    return harvestCount;
+  }
 
-    public void setHarvestCount(int harvestCount) {
-        this.harvestCount = harvestCount;
-    }
+  public void setHarvestCount(int harvestCount) {
+    this.harvestCount = harvestCount;
+  }
 
-    public void clearPlots() {
-        plotStates.clear();
-        flowerVariants.clear();
-    }
+  public void clearPlots() {
+    plotStates.clear();
+    flowerVariants.clear();
+  }
 
-    public java.util.Set<Integer> getPlotIds() {
-        return new java.util.HashSet<>(plotStates.keySet());
-    }
+  public java.util.Set<Integer> getPlotIds() {
+    return new java.util.HashSet<>(plotStates.keySet());
+  }
 }

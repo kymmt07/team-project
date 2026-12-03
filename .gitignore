@@ -36,3 +36,9 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+
+### Game data (contains passwords and player records) ###
+users.csv
+harvest_records.csv
+gallery_records.csv

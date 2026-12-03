@@ -4,6 +4,7 @@ import data_access.FileUserDataAccessObject;
 import data_access.PlotDataAccess;
 import data_access.FileHarvestRecordDataAccessObject;
 import data_access.FirebaseLeaderboardGateway;
+import data_access.FileGalleryRecordDataAccessObject;
 
 import entity.UserFactory;
 import entity.FlowerPlot;
@@ -25,6 +26,9 @@ import interface_adapter.harvest.HarvestCountSynchronizer;
 import interface_adapter.leaderboard.LeaderboardController;
 import interface_adapter.leaderboard.LeaderboardPresenter;
 import interface_adapter.leaderboard.LeaderboardViewModel;
+import interface_adapter.gallery.GalleryController;
+import interface_adapter.gallery.GalleryPresenter;
+import interface_adapter.gallery.GalleryViewModel;
 
 import use_case.login.LoginInputBoundary;
 import use_case.login.LoginInteractor;
@@ -42,11 +46,15 @@ import use_case.harvest.HarvestFlowerInputBoundary;
 import use_case.harvest.HarvestFlowerInteractor;
 import use_case.harvest.HarvestFlowerOutputBoundary;
 import use_case.leaderboard.LeaderboardInteractor;
+import use_case.gallery.GalleryInputBoundary;
+import use_case.gallery.GalleryInteractor;
+import use_case.gallery.GalleryOutputBoundary;
 
 import view.LoggedInView;
 import view.LoginSignupView;
 import view.ViewManager;
 import view.LeaderboardView;
+import view.GalleryView;
 
 import javax.swing.*;
 import java.awt.*;
@@ -79,6 +87,12 @@ public class AppBuilder {
 
     private LeaderboardView leaderboardView;
     private LeaderboardViewModel leaderboardViewModel;
+
+    private GalleryView galleryView;
+    private GalleryViewModel galleryViewModel;
+
+    private final FileGalleryRecordDataAccessObject galleryRecordDataAccess =
+            new FileGalleryRecordDataAccessObject("gallery_records.csv");
 
     public AppBuilder(){
         cardPanel.setLayout(cardLayout);
@@ -161,6 +175,21 @@ public class AppBuilder {
         final LeaderboardController leaderboardController = new LeaderboardController(leaderboardInteractor);
         leaderboardView.setLeaderboardController(leaderboardController);
         loggedInView.setLeaderboardController(leaderboardController);
+        return this;
+    }
+
+    public AppBuilder addGalleryView() {
+        galleryViewModel = new GalleryViewModel();
+        galleryView = new GalleryView(galleryViewModel, viewManagerModel);
+        cardPanel.add(galleryView, GalleryViewModel.VIEW_NAME);
+        return this;
+    }
+
+    public AppBuilder addGalleryUseCase() {
+        final GalleryOutputBoundary galleryOutputBoundary = new GalleryPresenter(galleryViewModel, viewManagerModel);
+        final GalleryInputBoundary galleryInteractor = new GalleryInteractor(galleryRecordDataAccess, galleryOutputBoundary);
+        final GalleryController galleryController = new GalleryController(galleryInteractor);
+        loggedInView.setGalleryController(galleryController);
         return this;
     }
 

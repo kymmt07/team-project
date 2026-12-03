@@ -8,6 +8,7 @@ import interface_adapter.grow_flower.GrowController;
 import interface_adapter.harvest.HarvestController;
 import interface_adapter.leaderboard.LeaderboardController;
 import interface_adapter.plant_flower.PlantController;
+import interface_adapter.gallery.GalleryController;
 
 import javax.swing.*;
 import java.awt.*;
@@ -48,6 +49,7 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
     private PlantController plantController;
     private HarvestController harvestController;
     private LeaderboardController leaderboardController;
+    private GalleryController galleryController;
 
     public LoggedInView(LoggedInViewModel loggedInViewModel) {
         this.loggedInViewModel = loggedInViewModel;
@@ -92,6 +94,10 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
 
     public void setLeaderboardController(LeaderboardController leaderboardController) {
         this.leaderboardController = leaderboardController;
+    }
+
+    public void setGalleryController(GalleryController galleryController) {
+        this.galleryController = galleryController;
     }
 
     // Just for convenience and that plotID can be only int, setting the plotID from 1-9.
@@ -169,7 +175,7 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
     }
 
     private void galleryButtonClicked(){
-        // TODO: CODE GALLERY
+        galleryController.execute(loggedInViewModel.getState().getUsername());
     }
 
     private void leaderboardButtonClicked() {

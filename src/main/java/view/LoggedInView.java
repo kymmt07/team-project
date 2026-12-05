@@ -41,6 +41,7 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
   private final JButton galleryButton = new JButton("Gallery");
   private final JButton leaderboardButton = new JButton("Leaderboard");
   private final JLabel harvestCountLabel = new JLabel("Harvested: 0", SwingConstants.CENTER);
+  private final JLabel weatherLabel = new JLabel("Weather: SUNNY", SwingConstants.CENTER);
 
   private GrowController growController;
   private PlantController plantController;
@@ -67,12 +68,13 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
       }
     }
 
-    final JPanel galleryInfo = new JPanel(new GridLayout(3, 1));
+    final JPanel galleryInfo = new JPanel(new GridLayout(4, 1));
     galleryButton.addActionListener(evt -> galleryButtonClicked());
     galleryInfo.add(galleryButton);
     leaderboardButton.addActionListener(evt -> leaderboardButtonClicked());
     galleryInfo.add(leaderboardButton);
     galleryInfo.add(harvestCountLabel);
+    galleryInfo.add(weatherLabel);
 
     setLayout(new BorderLayout());
     add(grid, BorderLayout.CENTER);
@@ -206,6 +208,7 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
 
       JOptionPane.showMessageDialog(this, errorMessage);
     }
+    weatherLabel.setText("Weather: " + state.getWeather());
   }
 
   private void updatePlotDisplay(int row, int col, int plotID, LoggedInState state) {

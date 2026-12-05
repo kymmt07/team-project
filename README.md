@@ -156,12 +156,9 @@ Use Case 6
 | Team Member | MVP Use Case |
 
 | Kaho | Use Case 1 |
-
 | Bella | Use Case 2 |
-
 | Angela | Use Case 3, Use Case 6 |
-
-| Tiffany | Use Case 4: Harvest a Flower, Use Case 5: View Leaderboard |
+| Tiffany | Use Case 4, Use Case 5 |
 
 ---
 
@@ -193,12 +190,16 @@ Use Case 6
   - username: String
   - harvestCount: int, starts at 0
   - visibility: String ("unset", "public", or "private"), starts as "unset"
+  - plotStates / flowerVariants: the state and flower color of each of the player's plots, 
+  saved so the garden is restored on the next login
 - Methods:
   - getUsername(): String
   - getHarvestCount(): int
   - incrementHarvestCount(): increases the count by one
   - getVisibility(): String
   - setVisibility(String): sets the visibility
+  - getPlotState(int) / getFlowerVariant(int) / setPlot(int, String, int): 
+  read and save one plot
 
 ### LeaderboardEntry
 - Instance variables:
@@ -219,6 +220,10 @@ Use Case 6
   - getFlowers(): List<Integer>
   - addFlower(int): adds a harvested flower by its color variant. If the number of flowers exceeds 12, removes the oldest flower.
 
+### WeatherCondition
+- An enum: SUNNY, CLOUDY, RAINY, SNOWY
+- Describes the current weather outside, simplified to what the game needs.
+- Stored in the game state as `state.getWeather()` (default SUNNY).
 
 ---
 
@@ -240,6 +245,21 @@ Use Case 6
 **Successfully called:** Yes. A test program wrote two entries, read them back, deleted one, and read again, 
                           and all requests returned status 200.
 
+**API Name:** Open-Meteo Forecast API
+
+**Documentation:** https://open-meteo.com/en/docs
+
+**How it is used in the program:** The game reads the current weather in Toronto. The program sends one
+GET request (https://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=weather_code),
+reads the WMO weather code from the JSON answer, and turns it into SUNNY, CLOUDY, RAINY or SNOWY.
+The weather is refreshed every 10 minutes. No account or API key is needed.
+If the service cannot be reached, the game treats the weather as sunny.
+The request is sent from the data access layer (OpenMeteoWeatherGateway), and the GetWeather use case
+passes the result to the game state.
+
+**Successfully called:** Yes. The request above returned Toronto's current weather as JSON, and the game
+shows it in the state.
+
 ---
 
 ## Design Diagrams
@@ -250,7 +270,76 @@ Use Case 6
 
 ### Sequence Diagrams
 
+#### Use Case 4: Harvest a Flower
+```mermaid
+sequenceDiagram
+    actor Player
+    participant View as LoggedInView
+    participant C as HarvestController
+    participant I as HarvestFlowerInteractor
+    participant Plots as PlotDataAccess
+    participant Records as FileHarvestRecordDataAccessObject
+    participant Gallery as FileGalleryRecordDataAccessObject
+    participant P as HarvestPresenter
+    participant VM as LoggedInViewModel
+
+    Player->>View: clicks a big flower and confirms
+    View->>C: execute(plotID, username)
+    C->>I: execute(HarvestFlowerInputData)
+    I->>Plots: getPlot(plotID)
+    Plots-->>I: FlowerPlot
+    alt plot is not BIG
+        I->>P: prepareFailView(message)
+    else plot is BIG
+        I->>Records: get(username)
+        Records-->>I: HarvestRecord
+        I->>Plots: savePlot(plot after harvest())
+        I->>Records: save(record after incrementHarvestCount())
+        I->>Gallery: get(username) / save(record with new flower)
+        I->>P: prepareSuccessView(HarvestFlowerOutputData)
+        P->>VM: set plot state and harvest count, notifyStateChanged()
+        VM-->>View: stateChanged()
+    end
+```
+
+#### Use Case 5: View Leaderboard
+```mermaid
+sequenceDiagram
+    actor Player
+    participant View as LeaderboardView
+    participant C as LeaderboardController
+    participant I as LeaderboardInteractor
+    participant Records as FileHarvestRecordDataAccessObject
+    participant G as FirebaseLeaderboardGateway
+    participant P as LeaderboardPresenter
+    participant VM as LeaderboardViewModel
+
+    Player->>View: opens the leaderboard
+    View->>C: viewLeaderboard(username)
+    C->>I: execute(LeaderboardInputData)
+    I->>Records: get(username)
+    Records-->>I: HarvestRecord
+    alt visibility is unset
+        I->>P: prepareChoiceNeededView()
+        P->>VM: setChoiceNeeded(true), notifyStateChanged()
+        VM-->>View: show the Public / Private choice
+    else visibility is set
+        opt visibility is public
+            I->>G: submit(LeaderboardEntry)  (PUT)
+        end
+        I->>G: getAll()  (GET)
+        G-->>I: all entries
+        Note over I: sort by harvest count, keep the top 3
+        I->>P: prepareSuccessView(LeaderboardOutputData)
+        P->>VM: set top 3 lines, own count and participating flag, then notifyStateChanged()
+        VM-->>View: show top 3, own count, Public/Private;
+    end
+    Note over I,G: If Firebase cannot be reached, a message is added and the player's own count is still shown
+```
+
+
 ---
+
 ## How to Run
 
 1. Input username and password and click Sign Up to create an account

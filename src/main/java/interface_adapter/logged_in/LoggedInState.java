@@ -1,5 +1,6 @@
 package interface_adapter.logged_in;
 
+import entity.WeatherCondition;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -10,6 +11,7 @@ public class LoggedInState {
   private final Map<Integer, Integer> flowerVariants = new HashMap<>();
   private String plotError;
   private int harvestCount;
+  private WeatherCondition weather = WeatherCondition.SUNNY;
 
   public String getUsername() {
     return this.username;
@@ -49,6 +51,14 @@ public class LoggedInState {
 
   public void setHarvestCount(int harvestCount) {
     this.harvestCount = harvestCount;
+  }
+
+  public WeatherCondition getWeather() {
+    return weather;
+  }
+
+  public void setWeather(WeatherCondition weather) {
+    this.weather = weather;
   }
 
   public void clearPlots() {

@@ -167,6 +167,18 @@ Use Case 6
 
 ## Entities
 
+### User
+- Instance variables:
+  - name: String
+  - password: String
+- Methods: 
+  - getName(): String
+  - getPassword(): String
+
+### UserFactory
+- Methods: 
+  - create(String name, String password): User
+
 ### FlowerPlot
 - Instance variables:
   - status: String ("empty", "small", or "big"), starts as "empty"
@@ -207,9 +219,6 @@ Use Case 6
   - getFlowers(): List<Integer>
   - addFlower(int): adds a harvested flower by its color variant. If the number of flowers exceeds 12, removes the oldest flower.
 
-### Entities
-
-(Add additional entities as needed.)
 
 ---
 
@@ -236,21 +245,22 @@ Use Case 6
 ## Design Diagrams
 
 ### UML Class Diagram
+![SignUp Use Case Diagram](images/signup_usecase_outline.png)
+![Login Use Case Diagram](images/login_usecase_outline.png)
 
 ### Sequence Diagrams
 
 ---
-
 ## How to Run
 
-1. input username and password and click Sign Up to create an account
-2. re-input the same information and press Login to enter the game
-3. all plots are empty to begin. Click on a plot and press the pop-up button to plant a new flower
+1. Input username and password and click Sign Up to create an account
+2. Re-input the same information and press Login to enter the game
+3. All plots are empty to begin. Click on a plot and press the pop-up button to plant a new flower
    (click elsewhere to cancel)
-4. once you have a small flower planted, you can click on it to grow it into a bigger flower via a similar process
-5. once you have a big flower, you can do the same to harvest it
-6. click on the gallery to view up to 12 most recent flowers you've harvested. Click Back to Farm to return to the farm.
-7. click on the leaderboard to view top 3 players of most harvest count of the game, and choose whether to participate in the ranking.
+4. Once you have a small flower planted, you can click on it to grow it into a bigger flower via a similar process
+5. Once you have a big flower, you can do the same to harvest it
+6. Click on the gallery to view up to 12 most recent flowers you've harvested. Click Back to Farm to return to the farm.
+7. Click on the leaderboard to view top 3 players of most harvest count of the game, and choose whether to participate in the ranking.
 ---
 
 ## Notes

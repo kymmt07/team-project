@@ -19,6 +19,7 @@ public class Main {
             .addLeaderboardUseCase()
             .addGalleryView()
             .addGalleryUseCase()
+            .addWeatherUseCase()
             .build();
 
     SwingUtilities.invokeLater(

@@ -4,6 +4,7 @@ import data_access.FileGalleryRecordDataAccessObject;
 import data_access.FileHarvestRecordDataAccessObject;
 import data_access.FileUserDataAccessObject;
 import data_access.FirebaseLeaderboardGateway;
+import data_access.OpenMeteoWeatherGateway;
 import data_access.PlotDataAccess;
 import entity.FlowerPlot;
 import entity.UserFactory;
@@ -27,7 +28,12 @@ import interface_adapter.plant_flower.PlantController;
 import interface_adapter.plant_flower.PlantPresenter;
 import interface_adapter.signup.SignupController;
 import interface_adapter.signup.SignupPresenter;
+import interface_adapter.weather.WeatherController;
+import interface_adapter.weather.WeatherPresenter;
 import java.awt.*;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import javax.swing.*;
 import use_case.gallery.GalleryInputBoundary;
 import use_case.gallery.GalleryInteractor;
@@ -48,6 +54,9 @@ import use_case.plant_flower.PlantFlowerOutputBoundary;
 import use_case.signup.SignupInputBoundary;
 import use_case.signup.SignupInteractor;
 import use_case.signup.SignupOutputBoundary;
+import use_case.weather.GetWeatherInputBoundary;
+import use_case.weather.GetWeatherInteractor;
+import use_case.weather.GetWeatherOutputBoundary;
 import view.GalleryView;
 import view.LeaderboardView;
 import view.LoggedInView;
@@ -76,6 +85,8 @@ public class AppBuilder {
   private final PlotDataAccess plotDataAccess = new PlotDataAccess();
 
   private static final String FIREBASE_URL = "https://csc207game-default-rtdb.firebaseio.com";
+
+  private static final int WEATHER_REFRESH_MINUTES = 10;
 
   private final FileHarvestRecordDataAccessObject harvestRecordDataAccess =
       new FileHarvestRecordDataAccessObject("harvest_records.csv");
@@ -198,6 +209,36 @@ public class AppBuilder {
         new GalleryInteractor(galleryRecordDataAccess, galleryOutputBoundary);
     final GalleryController galleryController = new GalleryController(galleryInteractor);
     loggedInView.setGalleryController(galleryController);
+    return this;
+  }
+
+  public AppBuilder addWeatherUseCase() {
+    final WeatherPresenter weatherPresenter = new WeatherPresenter(loggedInViewModel);
+    // The weather is fetched on a background thread, so the presenter runs on the Swing thread.
+    final GetWeatherOutputBoundary onSwingThread =
+        condition -> SwingUtilities.invokeLater(() -> weatherPresenter.prepareWeather(condition));
+    final GetWeatherInputBoundary weatherInteractor =
+        new GetWeatherInteractor(new OpenMeteoWeatherGateway(), onSwingThread);
+    final WeatherController weatherController = new WeatherController(weatherInteractor);
+
+    final ScheduledExecutorService scheduler =
+        Executors.newSingleThreadScheduledExecutor(
+            runnable -> {
+              final Thread thread = new Thread(runnable);
+              thread.setDaemon(true);
+              return thread;
+            });
+    scheduler.scheduleAtFixedRate(
+        () -> {
+          try {
+            weatherController.execute();
+          } catch (RuntimeException ex) {
+            // Keep refreshing: one failed look-up must not stop the schedule.
+          }
+        },
+        0,
+        WEATHER_REFRESH_MINUTES,
+        TimeUnit.MINUTES);
     return this;
   }
 

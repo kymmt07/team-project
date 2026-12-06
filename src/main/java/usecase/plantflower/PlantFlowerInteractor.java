@@ -2,6 +2,7 @@ package usecase.plantflower;
 
 import dataaccess.PlotDataAccessInterface;
 import entity.FlowerPlot;
+import entity.WeatherCondition;
 
 public class PlantFlowerInteractor implements PlantFlowerInputBoundary {
 
@@ -19,6 +20,11 @@ public class PlantFlowerInteractor implements PlantFlowerInputBoundary {
     int plotID = plantRequest.getPlotID();
 
     FlowerPlot plot = plotDataAccess.getPlot(plotID);
+
+    if (plantRequest.getWeather() == WeatherCondition.RAINY) {
+      plantPresenter.prepareFailView("You can't plant while it's rainy.");
+      return;
+    }
 
     if (plot == null) {
       plantPresenter.prepareFailView("The selected plot does not exist.");

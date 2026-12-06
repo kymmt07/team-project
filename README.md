@@ -15,29 +15,25 @@
 
 ---
 
-## Project Description
+## Flower gardening game
 
-### Domain
-
-entertainment
+### domain: entertainment
 
 ---
 
 ## User Stories
 
-### 1. As a player, I want to create and log in to my account to save my progress on the game. 
+### 1. As a player, I want to create and log in to my account, so that my game progress can be saved and accessed later. 
 
-### 2. As a player, I want to plant flowers in my flower plots so I can make progress in the game.
+### 2. As a player, I want to plant flowers in my empty plots, so that I can develop my garden and make progress in the game.
 
-### 3. As a player, I want to grow my flower from the small stage to the big stage.
+### 3. As a player, I want to grow planted flowers from the small stage to the grown stage, so that they can be harvested.
 
-### 4. As a player, I want to harvest my fully grown flowers so that they are counted in my total harvest number.
+### 4. As a player, I want to harvest my grown flowers, so that they are counted in my total harvest count and displayed in the gallery.
 
-### 5. As a player, I want to see a leaderboard of harvest counts and choose 
-### whether my own count is public or private,so that I can compare with others while 
-### controlling what I share.
+### 5. As a player, I want to see a leaderboard of harvest counts and choose whether my own count is public or private,so that I can compare my progress with other players while controlling my privacy.
 
-### 6. As a player, I want to view my recently harvested flowers in my personal Gallery.
+### 6. As a player, I want to view my recently harvested flowers in my personal gallery, so that I can keep a record of my past progress.
 
 ---
 

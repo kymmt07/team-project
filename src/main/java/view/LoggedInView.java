@@ -140,10 +140,10 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
       final JMenuItem yellowFlowerOption = new JMenuItem("plant yellow flowers");
       final JMenuItem purpleFlowerOption = new JMenuItem("plant purple flowers");
 
-      redFlowerOption.addActionListener(evt -> plantController.execute(plotID, 0));
-      blueFlowerOption.addActionListener(evt -> plantController.execute(plotID, 1));
-      yellowFlowerOption.addActionListener(evt -> plantController.execute(plotID, 2));
-      purpleFlowerOption.addActionListener(evt -> plantController.execute(plotID, 3));
+      redFlowerOption.addActionListener(evt -> plantController.execute(plotID, 0, state.getWeather()));
+      blueFlowerOption.addActionListener(evt -> plantController.execute(plotID, 1, state.getWeather()));
+      yellowFlowerOption.addActionListener(evt -> plantController.execute(plotID, 2, state.getWeather()));
+      purpleFlowerOption.addActionListener(evt -> plantController.execute(plotID, 3, state.getWeather()));
 
       menu.add(redFlowerOption);
       menu.add(blueFlowerOption);

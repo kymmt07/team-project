@@ -1,5 +1,6 @@
 package interfaceadapter.plantflower;
 
+import entity.WeatherCondition;
 import usecase.plantflower.PlantFlowerInputBoundary;
 import usecase.plantflower.PlantFlowerInputData;
 
@@ -11,8 +12,8 @@ public class PlantController {
     this.plantFlowerUseCase = plantFlowerUseCase;
   }
 
-  public void execute(int plotID, int flowerVariant) {
-    PlantFlowerInputData plantRequest = new PlantFlowerInputData(plotID, flowerVariant);
+  public void execute(int plotID, int flowerVariant, WeatherCondition weather) {
+    PlantFlowerInputData plantRequest = new PlantFlowerInputData(plotID, flowerVariant, weather);
     plantFlowerUseCase.execute(plantRequest);
   }
 }

@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/** Builds the leaderboard: saves the player's choice, uploads the count and finds the top three. */
 public class LeaderboardInteractor implements LeaderboardInputBoundary {
   private static final int TOP_COUNT = 3;
 
@@ -13,6 +14,13 @@ public class LeaderboardInteractor implements LeaderboardInputBoundary {
   private final LeaderboardGateway gateway;
   private final LeaderboardOutputBoundary presenter;
 
+  /**
+   * Creates the interactor that builds the leaderboard.
+   *
+   * @param recordDataAccess the harvest counts and visibility choices
+   * @param gateway the online leaderboard service
+   * @param presenter shows the result to the player
+   */
   public LeaderboardInteractor(
       LeaderboardRecordDataAccessInterface recordDataAccess,
       LeaderboardGateway gateway,

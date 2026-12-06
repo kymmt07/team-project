@@ -18,6 +18,13 @@ public class HarvestCountSynchronizer implements LoggedInViewModelListener {
   private final PlotDataAccessInterface plotDataAccess;
   private String lastUsername;
 
+  /**
+   * Creates a listener that keeps the saved harvest data in step with the garden state.
+   *
+   * @param loggedInViewModel the view model to listen to
+   * @param recordDataAccess the harvest counts
+   * @param plotDataAccess the plots of the garden
+   */
   public HarvestCountSynchronizer(
       LoggedInViewModel loggedInViewModel,
       HarvestRecordDataAccessInterface recordDataAccess,

@@ -9,6 +9,11 @@ public class LeaderboardController {
 
   private final LeaderboardInputBoundary interactor;
 
+  /**
+   * Creates the controller for the leaderboard.
+   *
+   * @param interactor the leaderboard use case to start
+   */
   public LeaderboardController(LeaderboardInputBoundary interactor) {
     this.interactor = interactor;
   }

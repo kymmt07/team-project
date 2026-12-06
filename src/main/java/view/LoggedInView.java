@@ -224,8 +224,8 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
     }
     weatherLabel.setText("Weather: " + state.getWeather());
 
-    if (state.getGrowMessage() != null) {
-      final String message = state.getGrowMessage();
+    if (state.getGrowthMessage() != null) {
+      final String message = state.getGrowthMessage();
       state.setGrowMessage(null);
 
       SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(

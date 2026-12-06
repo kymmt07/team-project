@@ -9,6 +9,11 @@ public class WeatherPresenter implements GetWeatherOutputBoundary {
 
   private final LoggedInViewModel loggedInViewModel;
 
+  /**
+   * Creates the presenter for the weather.
+   *
+   * @param loggedInViewModel the view model that holds the weather
+   */
   public WeatherPresenter(LoggedInViewModel loggedInViewModel) {
     this.loggedInViewModel = loggedInViewModel;
   }

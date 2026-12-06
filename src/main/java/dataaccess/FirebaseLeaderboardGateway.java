@@ -29,10 +29,21 @@ public class FirebaseLeaderboardGateway implements LeaderboardGateway {
   private final String databaseUrl;
   private final FirebaseHttpClient http;
 
+  /**
+   * Creates a gateway that talks to Firebase over the network.
+   *
+   * @param databaseUrl the address of the Firebase database
+   */
   public FirebaseLeaderboardGateway(String databaseUrl) {
     this(databaseUrl, new JavaNetFirebaseHttpClient());
   }
 
+  /**
+   * Creates a gateway with a given HTTP client, so tests can avoid the network.
+   *
+   * @param databaseUrl the address of the Firebase database
+   * @param http the client used to send requests
+   */
   public FirebaseLeaderboardGateway(String databaseUrl, FirebaseHttpClient http) {
     this.databaseUrl = databaseUrl.replaceAll("/+$", "");
     this.http = http;

@@ -11,6 +11,12 @@ public class GetWeatherInteractor implements GetWeatherInputBoundary {
   private final WeatherGateway gateway;
   private final GetWeatherOutputBoundary presenter;
 
+  /**
+   * Creates the interactor that looks up the weather.
+   *
+   * @param gateway the weather service
+   * @param presenter shows the weather to the player
+   */
   public GetWeatherInteractor(WeatherGateway gateway, GetWeatherOutputBoundary presenter) {
     this.gateway = gateway;
     this.presenter = presenter;

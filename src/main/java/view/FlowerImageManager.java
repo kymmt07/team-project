@@ -1,8 +1,11 @@
 package view;
 
-import java.awt.*;
+import java.awt.Component;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.util.Objects;
-import javax.swing.*;
+import javax.swing.ImageIcon;
 
 public final class FlowerImageManager {
 

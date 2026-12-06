@@ -154,7 +154,7 @@ Use Case 6
 ## Minimal Viable Product (MVP)
 
 | Team Member | MVP Use Case |
-|---|---|
+
 | Kaho | Use Case 1 |
 | Bella | Use Case 2 |
 | Angela | Use Case 3, Use Case 6 |
@@ -339,6 +339,7 @@ sequenceDiagram
 
 
 ---
+
 ## How to Run
 
 1. Input username and password and click Sign Up to create an account

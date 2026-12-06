@@ -1,11 +1,11 @@
 package view;
 
-import interface_adapter.ViewManagerModel;
-import interface_adapter.leaderboard.LeaderboardController;
-import interface_adapter.leaderboard.LeaderboardState;
-import interface_adapter.leaderboard.LeaderboardViewModel;
-import interface_adapter.leaderboard.LeaderboardViewModelListener;
-import interface_adapter.logged_in.LoggedInViewModel;
+import interfaceadapter.ViewManagerModel;
+import interfaceadapter.leaderboard.LeaderboardController;
+import interfaceadapter.leaderboard.LeaderboardState;
+import interfaceadapter.leaderboard.LeaderboardViewModel;
+import interfaceadapter.leaderboard.LeaderboardViewModelListener;
+import interfaceadapter.loggedin.LoggedInViewModel;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;

@@ -1,9 +1,9 @@
 package view;
 
-import interface_adapter.ViewManagerModel;
-import interface_adapter.ViewManagerModelListener;
-import java.awt.*;
-import javax.swing.*;
+import interfaceadapter.ViewManagerModel;
+import interfaceadapter.ViewManagerModelListener;
+import java.awt.CardLayout;
+import javax.swing.JPanel;
 
 /**
  * The View Manager for the program. It listens for property change events in the ViewManagerModel

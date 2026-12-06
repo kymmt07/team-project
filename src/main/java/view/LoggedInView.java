@@ -1,15 +1,27 @@
 package view;
 
-import interface_adapter.gallery.GalleryController;
-import interface_adapter.grow_flower.GrowController;
-import interface_adapter.harvest.HarvestController;
-import interface_adapter.leaderboard.LeaderboardController;
-import interface_adapter.logged_in.LoggedInState;
-import interface_adapter.logged_in.LoggedInViewModel;
-import interface_adapter.logged_in.LoggedInViewModelListener;
-import interface_adapter.plant_flower.PlantController;
-import java.awt.*;
-import javax.swing.*;
+import interfaceadapter.gallery.GalleryController;
+import interfaceadapter.growflower.GrowController;
+import interfaceadapter.harvest.HarvestController;
+import interfaceadapter.leaderboard.LeaderboardController;
+import interfaceadapter.loggedin.LoggedInState;
+import interfaceadapter.loggedin.LoggedInViewModel;
+import interfaceadapter.loggedin.LoggedInViewModelListener;
+import interfaceadapter.plantflower.PlantController;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.awt.Window;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JPopupMenu;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
 public class LoggedInView extends JPanel implements LoggedInViewModelListener {
 

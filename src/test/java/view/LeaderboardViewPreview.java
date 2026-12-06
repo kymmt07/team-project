@@ -2,11 +2,11 @@ package view;
 
 import entity.HarvestRecord;
 import entity.LeaderboardEntry;
-import interface_adapter.ViewManagerModel;
-import interface_adapter.leaderboard.LeaderboardController;
-import interface_adapter.leaderboard.LeaderboardPresenter;
-import interface_adapter.leaderboard.LeaderboardViewModel;
-import interface_adapter.logged_in.LoggedInViewModel;
+import interfaceadapter.ViewManagerModel;
+import interfaceadapter.leaderboard.LeaderboardController;
+import interfaceadapter.leaderboard.LeaderboardPresenter;
+import interfaceadapter.leaderboard.LeaderboardViewModel;
+import interfaceadapter.loggedin.LoggedInViewModel;
 import java.awt.CardLayout;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -19,9 +19,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
-import use_case.leaderboard.LeaderboardGateway;
-import use_case.leaderboard.LeaderboardInteractor;
-import use_case.leaderboard.LeaderboardRecordDataAccessInterface;
+import usecase.leaderboard.LeaderboardGateway;
+import usecase.leaderboard.LeaderboardInteractor;
+import usecase.leaderboard.LeaderboardRecordDataAccessInterface;
 
 /**
  * Run this main to look at the leaderboard window without logging in. Everything is kept in memory:

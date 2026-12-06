@@ -223,6 +223,14 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
       JOptionPane.showMessageDialog(this, errorMessage);
     }
     weatherLabel.setText("Weather: " + state.getWeather());
+
+    if (state.getGrowMessage() != null) {
+      final String message = state.getGrowMessage();
+      state.setGrowMessage(null);
+
+      SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(
+              this, message, "Rainy Day Bonus", JOptionPane.INFORMATION_MESSAGE));
+    }
   }
 
   private void updatePlotDisplay(int row, int col, int plotID, LoggedInState state) {

@@ -31,4 +31,13 @@ public class GrowPresenter implements GrowFlowerOutputBoundary {
 
     loggedInViewModel.notifyStateChanged();
   }
+
+  @Override
+  public void prepareRainGrowthView(int grownCount) {
+    final LoggedInState state = loggedInViewModel.getState();
+
+    state.setGrowthMessage("It's raining! " + grownCount + " small flower(s) have automatically grown!");
+
+    loggedInViewModel.notifyStateChanged();
+  }
 }

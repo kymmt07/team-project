@@ -46,12 +46,19 @@ public class GrowFlowerInteractor implements GrowFlowerInputBoundary {
       return;
     }
 
+    int grownCount = 0;
+
     for (int plotId : plotIds) {
       final FlowerPlot plot = plotDataAccess.getPlot(plotId);
 
       if (plot != null && FlowerPlot.SMALL.equals(plot.getState())) {
         execute(new GrowFlowerInputData(plotId));
+        grownCount++;
       }
+    }
+
+    if (grownCount > 0) {
+      growPresenter.prepareRainGrowthView(grownCount);
     }
   }
 }

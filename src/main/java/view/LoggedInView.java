@@ -226,7 +226,7 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
 
     if (state.getGrowthMessage() != null) {
       final String message = state.getGrowthMessage();
-      state.setGrowMessage(null);
+      state.setGrowthMessage(null);
 
       SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(
               this, message, "Rainy Day Bonus", JOptionPane.INFORMATION_MESSAGE));

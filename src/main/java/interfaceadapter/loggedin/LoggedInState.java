@@ -50,7 +50,7 @@ public class LoggedInState {
     return growthMessage;
   }
 
-  public void setGrowMessage(String growthMessage) {
+  public void setGrowthMessage(String growthMessage) {
     this.growthMessage = growthMessage;
   }
 

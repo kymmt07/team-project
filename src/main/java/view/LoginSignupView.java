@@ -1,10 +1,10 @@
 package view;
 
-import interface_adapter.login.LoginController;
-import interface_adapter.login_signup.LoginSignupState;
-import interface_adapter.login_signup.LoginSignupViewModel;
-import interface_adapter.login_signup.LoginSignupViewModelListener;
-import interface_adapter.signup.SignupController;
+import interfaceadapter.login.LoginController;
+import interfaceadapter.loginsignup.LoginSignupState;
+import interfaceadapter.loginsignup.LoginSignupViewModel;
+import interfaceadapter.loginsignup.LoginSignupViewModelListener;
+import interfaceadapter.signup.SignupController;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.BoxLayout;

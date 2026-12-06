@@ -1,11 +1,11 @@
 package view;
 
 import entity.GalleryRecord;
-import interface_adapter.ViewManagerModel;
-import interface_adapter.gallery.GalleryState;
-import interface_adapter.gallery.GalleryViewModel;
-import interface_adapter.gallery.GalleryViewModelListener;
-import interface_adapter.logged_in.LoggedInViewModel;
+import interfaceadapter.ViewManagerModel;
+import interfaceadapter.gallery.GalleryState;
+import interfaceadapter.gallery.GalleryViewModel;
+import interfaceadapter.gallery.GalleryViewModelListener;
+import interfaceadapter.loggedin.LoggedInViewModel;
 import java.awt.*;
 import java.util.List;
 import javax.swing.*;

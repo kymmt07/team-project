@@ -93,6 +93,7 @@ class OpenMeteoWeatherGatewayTest {
         assertTrue(http.lastUrl.contains("latitude=43.65"));
         assertTrue(http.lastUrl.contains("longitude=-79.38"));
         assertTrue(http.lastUrl.contains("current=weather_code"));
+        assertTrue(http.lastUrl.contains("models=gem_seamless"));
     }
 
     @Test

@@ -18,6 +18,8 @@ public class OpenMeteoWeatherGateway implements WeatherGateway {
   // Toronto, where the game is played.
   private static final double TORONTO_LATITUDE = 43.65;
   private static final double TORONTO_LONGITUDE = -79.38;
+  // Environment Canada's model. Open-Meteo's default model was late to show rain in Toronto.
+  private static final String WEATHER_MODEL = "gem_seamless";
 
   private static final int LAST_CLEAR_CODE = 1;
   private static final int FIRST_DRIZZLE_CODE = 51;
@@ -48,7 +50,14 @@ public class OpenMeteoWeatherGateway implements WeatherGateway {
    */
   public OpenMeteoWeatherGateway(double latitude, double longitude, FirebaseHttpClient http) {
     this.url =
-        BASE_URL + "?latitude=" + latitude + "&longitude=" + longitude + "&current=weather_code";
+        BASE_URL
+            + "?latitude="
+            + latitude
+            + "&longitude="
+            + longitude
+            + "&current=weather_code"
+            + "&models="
+            + WEATHER_MODEL;
     this.http = http;
   }
 

@@ -2,7 +2,7 @@ package interfaceadapter.plantflower;
 
 import interfaceadapter.loggedin.LoggedInState;
 import interfaceadapter.loggedin.LoggedInViewModel;
-import javax.swing.*;
+import javax.swing.JOptionPane;
 import usecase.plantflower.PlantFlowerOutputBoundary;
 import usecase.plantflower.PlantFlowerOutputData;
 

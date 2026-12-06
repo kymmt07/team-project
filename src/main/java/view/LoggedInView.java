@@ -8,8 +8,20 @@ import interfaceadapter.loggedin.LoggedInState;
 import interfaceadapter.loggedin.LoggedInViewModel;
 import interfaceadapter.loggedin.LoggedInViewModelListener;
 import interfaceadapter.plantflower.PlantController;
-import java.awt.*;
-import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.awt.Window;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JPopupMenu;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
 public class LoggedInView extends JPanel implements LoggedInViewModelListener {
 

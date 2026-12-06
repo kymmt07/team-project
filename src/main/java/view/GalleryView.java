@@ -6,9 +6,16 @@ import interfaceadapter.gallery.GalleryState;
 import interfaceadapter.gallery.GalleryViewModel;
 import interfaceadapter.gallery.GalleryViewModelListener;
 import interfaceadapter.loggedin.LoggedInViewModel;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.util.List;
-import javax.swing.*;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
 public class GalleryView extends JPanel implements GalleryViewModelListener {
 

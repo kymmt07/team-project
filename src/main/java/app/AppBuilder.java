@@ -20,6 +20,7 @@ import interfaceadapter.harvest.HarvestPresenter;
 import interfaceadapter.leaderboard.LeaderboardController;
 import interfaceadapter.leaderboard.LeaderboardPresenter;
 import interfaceadapter.leaderboard.LeaderboardViewModel;
+import interfaceadapter.loggedin.LoggedInState;
 import interfaceadapter.loggedin.LoggedInViewModel;
 import interfaceadapter.login.LoginController;
 import interfaceadapter.login.LoginPresenter;
@@ -86,6 +87,8 @@ public class AppBuilder {
   private LoggedInViewModel loggedInViewModel;
 
   private final PlotDataAccess plotDataAccess = new PlotDataAccess();
+
+  private GrowController growController;
 
   private static final String FIREBASE_URL = "https://csc207game-default-rtdb.firebaseio.com";
 
@@ -154,9 +157,17 @@ public class AppBuilder {
     final GrowFlowerOutputBoundary growFlowerOutputBoundary = new GrowPresenter(loggedInViewModel);
     final GrowFlowerInputBoundary growInteractor =
         new GrowFlowerInteractor(plotDataAccess, growFlowerOutputBoundary);
-    final GrowController growController = new GrowController(growInteractor);
+    growController = new GrowController(growInteractor);
     loggedInView.setGrowController(growController);
     return this;
+  }
+
+  private void growFlowersInCurrentWeather() {
+    final LoggedInState state = loggedInViewModel.getState();
+
+    if (state.getUsername() != null && !state.getUsername().isEmpty()) {
+      growController.growInRain(state.getWeather(), state.getPlotIds());
+    }
   }
 
   public AppBuilder addHarvestUseCase() {
@@ -219,10 +230,19 @@ public class AppBuilder {
     final WeatherPresenter weatherPresenter = new WeatherPresenter(loggedInViewModel);
     // The weather is fetched on a background thread, so the presenter runs on the Swing thread.
     final GetWeatherOutputBoundary onSwingThread =
-        condition -> SwingUtilities.invokeLater(() -> weatherPresenter.prepareWeather(condition));
+        condition -> SwingUtilities.invokeLater(() -> {
+          weatherPresenter.prepareWeather(condition);
+          growFlowersInCurrentWeather();
+        });
     final GetWeatherInputBoundary weatherInteractor =
         new GetWeatherInteractor(new OpenMeteoWeatherGateway(), onSwingThread);
     final WeatherController weatherController = new WeatherController(weatherInteractor);
+
+    viewManagerModel.addListener(() -> {
+      if (LoggedInViewModel.VIEW_NAME.equals(viewManagerModel.getState())) {
+        growFlowersInCurrentWeather();
+      }
+    });
 
     final ScheduledExecutorService scheduler =
         Executors.newSingleThreadScheduledExecutor(

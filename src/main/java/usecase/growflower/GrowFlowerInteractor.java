@@ -2,6 +2,9 @@ package usecase.growflower;
 
 import dataaccess.PlotDataAccessInterface;
 import entity.FlowerPlot;
+import entity.WeatherCondition;
+
+import java.util.Set;
 
 public class GrowFlowerInteractor implements GrowFlowerInputBoundary {
 
@@ -20,11 +23,11 @@ public class GrowFlowerInteractor implements GrowFlowerInputBoundary {
     FlowerPlot plot = plotDataAccess.getPlot(plotID);
 
     if (plot == null) {
-      growPresenter.prepareFailView("The Selected plot does not exist.");
+      growPresenter.prepareFailView("The selected plot does not exist.");
       return;
     }
 
-    if (!"SMALL".equals(plot.getState())) {
+    if (!FlowerPlot.SMALL.equals(plot.getState())) {
       growPresenter.prepareFailView("Only a small flower can grow.");
       return;
     }
@@ -34,6 +37,21 @@ public class GrowFlowerInteractor implements GrowFlowerInputBoundary {
 
     GrowFlowerOutputData growResult = new GrowFlowerOutputData(plotID, plot.getState());
 
-    growPresenter.prepareSuccessView((growResult));
+    growPresenter.prepareSuccessView(growResult);
+  }
+
+  @Override
+  public void growInRain(WeatherCondition weather, Set<Integer> plotIds) {
+    if (weather != WeatherCondition.RAINY) {
+      return;
+    }
+
+    for (int plotId : plotIds) {
+      final FlowerPlot plot = plotDataAccess.getPlot(plotId);
+
+      if (plot != null && FlowerPlot.SMALL.equals(plot.getState())) {
+        execute(new GrowFlowerInputData(plotId));
+      }
+    }
   }
 }

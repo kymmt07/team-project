@@ -12,7 +12,6 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Window;
-import java.util.Objects;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -84,6 +83,7 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
     }
 
     final JPanel galleryInfo = new JPanel(new GridLayout(4, 1));
+    galleryButton.setPressedIcon(galleryIcon);
     galleryButton.addActionListener(evt -> galleryButtonClicked());
     galleryInfo.add(galleryButton);
     leaderboardButton.addActionListener(evt -> leaderboardButtonClicked());
@@ -211,7 +211,6 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
     for (int row = 0; row < GRID_SIZE; row++) {
       for (int col = 0; col < GRID_SIZE; col++) {
         final int plotID = getPlotID(row, col);
-        final String plotState = state.getPlotState(plotID);
 
         updatePlotDisplay(row, col, plotID, state);
       }

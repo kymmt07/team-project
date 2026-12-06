@@ -4,7 +4,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import dataaccess.PlotDataAccess;
 import entity.FlowerPlot;
+import entity.WeatherCondition;
 import org.junit.jupiter.api.Test;
+import java.util.Set;
 
 public class GrowFlowerInteractorTest {
 
@@ -95,9 +97,112 @@ public class GrowFlowerInteractorTest {
     assertNull(presenter.growResult);
   }
 
+  @Test
+  void smallFlowersGrowInRain() {
+    PlotDataAccess plotDataAccess = new PlotDataAccess();
+    plotDataAccess.savePlot(new FlowerPlot(1, FlowerPlot.SMALL));
+    plotDataAccess.savePlot(new FlowerPlot(2, FlowerPlot.SMALL));
+
+    TestPresenter presenter = new TestPresenter();
+    GrowFlowerInteractor interactor =
+            new GrowFlowerInteractor(plotDataAccess, presenter);
+
+    interactor.growInRain(WeatherCondition.RAINY, Set.of(1, 2));
+
+    assertEquals(FlowerPlot.BIG, plotDataAccess.getPlot(1).getState());
+    assertEquals(FlowerPlot.BIG, plotDataAccess.getPlot(2).getState());
+
+    assertEquals(2, presenter.grownCount);
+    assertEquals(1, presenter.rainGrowthCalls);
+    assertNull(presenter.errorMessage);
+  }
+
+  @Test
+  void flowersDoNotAutomaticallyGrowInOtherWeather() {
+    PlotDataAccess plotDataAccess = new PlotDataAccess();
+    plotDataAccess.savePlot(new FlowerPlot(1, FlowerPlot.SMALL));
+
+    TestPresenter presenter = new TestPresenter();
+    GrowFlowerInteractor interactor =
+            new GrowFlowerInteractor(plotDataAccess, presenter);
+
+    interactor.growInRain(WeatherCondition.SUNNY, Set.of(1));
+    interactor.growInRain(WeatherCondition.CLOUDY, Set.of(1));
+    interactor.growInRain(WeatherCondition.SNOWY, Set.of(1));
+
+    assertEquals(FlowerPlot.SMALL, plotDataAccess.getPlot(1).getState());
+
+    assertEquals(0, presenter.grownCount);
+    assertEquals(0, presenter.rainGrowthCalls);
+    assertNull(presenter.growResult);
+    assertNull(presenter.errorMessage);
+  }
+
+  @Test
+  void onlySmallFlowersGrowInRain() {
+    PlotDataAccess plotDataAccess = new PlotDataAccess();
+    plotDataAccess.savePlot(new FlowerPlot(1, FlowerPlot.EMPTY));
+    plotDataAccess.savePlot(new FlowerPlot(2, FlowerPlot.SMALL));
+    plotDataAccess.savePlot(new FlowerPlot(3, FlowerPlot.BIG));
+
+    TestPresenter presenter = new TestPresenter();
+    GrowFlowerInteractor interactor =
+            new GrowFlowerInteractor(plotDataAccess, presenter);
+
+    interactor.growInRain(WeatherCondition.RAINY, Set.of(1, 2, 3, 4));
+
+    assertEquals(FlowerPlot.EMPTY, plotDataAccess.getPlot(1).getState());
+    assertEquals(FlowerPlot.BIG, plotDataAccess.getPlot(2).getState());
+    assertEquals(FlowerPlot.BIG, plotDataAccess.getPlot(3).getState());
+    assertNull(plotDataAccess.getPlot(4));
+
+    assertEquals(1, presenter.grownCount);
+    assertEquals(1, presenter.rainGrowthCalls);
+    assertNull(presenter.errorMessage);
+  }
+
+  @Test
+  void noRainGrowthMessageWithoutSmallFlowers() {
+    PlotDataAccess plotDataAccess = new PlotDataAccess();
+    plotDataAccess.savePlot(new FlowerPlot(1, FlowerPlot.EMPTY));
+    plotDataAccess.savePlot(new FlowerPlot(2, FlowerPlot.BIG));
+
+    TestPresenter presenter = new TestPresenter();
+    GrowFlowerInteractor interactor =
+            new GrowFlowerInteractor(plotDataAccess, presenter);
+
+    interactor.growInRain(WeatherCondition.RAINY, Set.of(1, 2));
+
+    assertEquals(0, presenter.grownCount);
+    assertEquals(0, presenter.rainGrowthCalls);
+    assertNull(presenter.growResult);
+    assertNull(presenter.errorMessage);
+  }
+
+  @Test
+  void repeatedRainDoesNotTriggerAnotherGrowthMessage() {
+    PlotDataAccess plotDataAccess = new PlotDataAccess();
+    plotDataAccess.savePlot(new FlowerPlot(1, FlowerPlot.SMALL));
+
+    TestPresenter presenter = new TestPresenter();
+    GrowFlowerInteractor interactor =
+            new GrowFlowerInteractor(plotDataAccess, presenter);
+
+    interactor.growInRain(WeatherCondition.RAINY, Set.of(1));
+    interactor.growInRain(WeatherCondition.RAINY, Set.of(1));
+
+    assertEquals(FlowerPlot.BIG, plotDataAccess.getPlot(1).getState());
+
+    assertEquals(1, presenter.grownCount);
+    assertEquals(1, presenter.rainGrowthCalls);
+    assertNull(presenter.errorMessage);
+  }
+
   private static class TestPresenter implements GrowFlowerOutputBoundary {
     private GrowFlowerOutputData growResult;
     private String errorMessage;
+    private int grownCount;
+    private int rainGrowthCalls;
 
     @Override
     public void prepareSuccessView(GrowFlowerOutputData growResult) {
@@ -107,6 +212,12 @@ public class GrowFlowerInteractorTest {
     @Override
     public void prepareFailView(String errorMessage) {
       this.errorMessage = errorMessage;
+    }
+
+    @Override
+    public void prepareRainGrowthView(int growCount) {
+      this.grownCount = growCount;
+      rainGrowthCalls++;
     }
   }
 }

@@ -15,7 +15,6 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
-import javax.swing.SwingUtilities;
 
 public class GalleryView extends JPanel implements GalleryViewModelListener {
 
@@ -41,7 +40,7 @@ public class GalleryView extends JPanel implements GalleryViewModelListener {
     title.setFont(title.getFont().deriveFont(Font.BOLD, 20f));
 
     final JLabel description =
-        new JLabel(GalleryViewModel.DESCRIPTION_LABEL, SwingUtilities.CENTER);
+        new JLabel(GalleryViewModel.DESCRIPTION_LABEL, SwingConstants.CENTER);
 
     final JPanel header = new JPanel(new GridLayout(2, 1));
     header.add(title);
@@ -73,7 +72,7 @@ public class GalleryView extends JPanel implements GalleryViewModelListener {
     footer.add(backButton, BorderLayout.SOUTH);
 
     // Overall layout
-    setLayout((new BorderLayout()));
+    setLayout(new BorderLayout());
     add(header, BorderLayout.NORTH);
     add(grid, BorderLayout.CENTER);
     add(footer, BorderLayout.SOUTH);

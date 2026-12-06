@@ -10,6 +10,7 @@ public class LoggedInState {
   private final Map<Integer, String> plotStates = new HashMap<>();
   private final Map<Integer, Integer> flowerVariants = new HashMap<>();
   private String plotError;
+  private String growthMessage;
   private int harvestCount;
   private WeatherCondition weather = WeatherCondition.SUNNY;
 
@@ -43,6 +44,14 @@ public class LoggedInState {
 
   public void setFlowerVariant(int plotID, int variant) {
     flowerVariants.put(plotID, variant);
+  }
+
+  public String getGrowthMessage() {
+    return growthMessage;
+  }
+
+  public void setGrowthMessage(String growthMessage) {
+    this.growthMessage = growthMessage;
   }
 
   public int getHarvestCount() {

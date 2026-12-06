@@ -87,6 +87,7 @@ Use Case 3
   4. System displays the big flower in the same plot.
 - Extensions:
   - 2a. Player dismisses the menu. System closes the menu and returns to the farm view. The use case ends.
+  - If the weather is rainy, the system automatically grows all small flowers into big flowers and displays pop-up message.
 - Success outcome: The flower in the selected plot is in the big stage.
 
 ### User Story 4: Harvest flower
@@ -252,6 +253,9 @@ The weather is refreshed every 10 minutes. No account or API key is needed.
 If the service cannot be reached, the game treats the weather as sunny.
 The request is sent from the data access layer (OpenMeteoWeatherGateway), and the GetWeather use case
 passes the result to the game state.
+The weather information is used by both the Plant Flower and Grow Flower use cases. During rainy weather, 
+players cannot plant new flowers, while existing small flowers automatically grow into big flowers. A pop-up
+message notifies the player when automatic growth occurs.
 
 **Successfully called:** Yes. The request above returned Toronto's current weather as JSON, and the game
 shows it in the state.

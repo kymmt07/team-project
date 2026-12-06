@@ -5,10 +5,16 @@ import interfaceadapter.loggedin.LoggedInViewModel;
 import usecase.harvest.HarvestFlowerOutputBoundary;
 import usecase.harvest.HarvestFlowerOutputData;
 
+/** Shows the result of a harvest in the garden state. */
 public class HarvestPresenter implements HarvestFlowerOutputBoundary {
 
   private final LoggedInViewModel loggedInViewModel;
 
+  /**
+   * Creates the presenter for harvesting.
+   *
+   * @param loggedInViewModel the view model that holds the garden state
+   */
   public HarvestPresenter(LoggedInViewModel loggedInViewModel) {
     this.loggedInViewModel = loggedInViewModel;
   }

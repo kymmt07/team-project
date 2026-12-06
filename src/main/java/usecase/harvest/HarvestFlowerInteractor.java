@@ -6,6 +6,7 @@ import entity.GalleryRecord;
 import entity.HarvestRecord;
 import usecase.gallery.GalleryRecordDataAccessInterface;
 
+/** Harvests a big flower, updates the harvest count and adds the flower to the gallery. */
 public class HarvestFlowerInteractor implements HarvestFlowerInputBoundary {
 
   private final PlotDataAccessInterface plotDataAccess;
@@ -13,6 +14,14 @@ public class HarvestFlowerInteractor implements HarvestFlowerInputBoundary {
   private final HarvestFlowerOutputBoundary harvestPresenter;
   private final GalleryRecordDataAccessInterface galleryDataAccess;
 
+  /**
+   * Creates the interactor that harvests a big flower and records the harvest.
+   *
+   * @param plotDataAccess the plots of the garden
+   * @param recordDataAccess the harvest counts
+   * @param harvestPresenter shows the result to the player
+   * @param galleryDataAccess the gallery that receives the harvested flower
+   */
   public HarvestFlowerInteractor(
       PlotDataAccessInterface plotDataAccess,
       HarvestRecordDataAccessInterface recordDataAccess,

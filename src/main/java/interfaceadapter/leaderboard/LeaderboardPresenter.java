@@ -14,6 +14,12 @@ public class LeaderboardPresenter implements LeaderboardOutputBoundary {
   private final LeaderboardViewModel viewModel;
   private final ViewManagerModel viewManagerModel;
 
+  /**
+   * Creates the presenter for the leaderboard.
+   *
+   * @param viewModel the view model that holds the leaderboard state
+   * @param viewManagerModel switches the window to the leaderboard view
+   */
   public LeaderboardPresenter(LeaderboardViewModel viewModel, ViewManagerModel viewManagerModel) {
     this.viewModel = viewModel;
     this.viewManagerModel = viewManagerModel;

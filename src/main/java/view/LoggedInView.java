@@ -12,6 +12,7 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Window;
+import java.util.Objects;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -45,12 +46,14 @@ public class LoggedInView extends JPanel implements LoggedInViewModelListener {
 
   private final ImageIcon bigPurpleFlower = imageManager.getBigFlower(3);
 
+  private final ImageIcon galleryIcon = imageManager.getGalleryIcon();
+
   private static final int GRID_SIZE = 3;
   private static final int SQUARE_SIZE = 80;
 
   private final LoggedInViewModel loggedInViewModel;
   private final JButton[][] squares = new JButton[GRID_SIZE][GRID_SIZE];
-  private final JButton galleryButton = new JButton("Gallery");
+  private final JButton galleryButton = new JButton(galleryIcon);
   private final JButton leaderboardButton = new JButton("Leaderboard");
   private final JLabel harvestCountLabel = new JLabel("Harvested: 0", SwingConstants.CENTER);
   private final JLabel weatherLabel = new JLabel("Weather: SUNNY", SwingConstants.CENTER);

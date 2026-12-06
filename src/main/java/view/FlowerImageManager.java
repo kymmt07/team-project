@@ -47,6 +47,10 @@ public final class FlowerImageManager {
     return bigFlowers[variant];
   }
 
+  public ImageIcon getGalleryIcon() {
+    return loadScaledIcon("/display_images/galleryImage.png");
+  }
+
   // used loadScaledIcon helper method bc setting the variable to a new ImageIcon resulted in image
   // being too small
   private ImageIcon loadScaledIcon(String path) {

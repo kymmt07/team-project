@@ -15,11 +15,9 @@
 
 ---
 
-## Project Description
+## Flower gardening game
 
-### Domain
-
-entertainment
+### domain: entertainment
 
 ---
 
